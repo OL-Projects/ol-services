@@ -42,6 +42,7 @@ Outputs (relative to the repo root, two levels up):
 
 import argparse
 import glob
+import hashlib
 import html
 import json
 import os
@@ -98,8 +99,8 @@ SERVICE_ONLY = re.compile(
 INTERVENTION = re.compile(
     r"remplac|réfection|refection|répar|repar|mise aux normes|mise à niveau"
     r"|mise a niveau|modernis|réhabilit|rehabilit|rénov|renov|remise à neuf"
-    r"|remise a neuf|installation|réfection|resurfaç|resurfac|planage"
-    r"|réaménagement|reamenagement|ajout|réfection|désamiantage|desamiantage"
+    r"|remise a neuf|installation|resurfaç|resurfac|planage"
+    r"|réaménagement|reamenagement|ajout|désamiantage|desamiantage"
 )
 
 APOSTROPHES = {"\u2019": "'", "\u2018": "'", "\u02bc": "'", "\u00b4": "'", "`": "'"}
@@ -265,7 +266,7 @@ def load_releases(cache_dir):
     return meta, rows
 
 
-def build(cache_dir, end_label=""):
+def build(cache_dir):
     meta, rows = load_releases(cache_dir)
     files, weeks = meta["files"], meta["weeks"]
     works = len(rows)
@@ -318,7 +319,6 @@ def build(cache_dir, end_label=""):
 
 
 def _sha(p):
-    import hashlib
     return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
 
@@ -500,7 +500,7 @@ def main():
     ap.add_argument("--cache", required=True)
     ap.add_argument("--out-dir", default=str(REPO))
     args = ap.parse_args()
-    model = build(args.cache, "")
+    model = build(args.cache)
     end = model["weeks_covered"][1]
     out = Path(args.out_dir)
     jpath = out / "tools" / "carnet" / f"qc-component-benchmark-{end}.json"

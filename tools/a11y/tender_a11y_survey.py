@@ -44,7 +44,7 @@ def candidates(csv_path):
         att = r.get("attachment-piecesJointes-eng") or ""
         for url in re.findall(r"https?://[^\s;,]+", att):
             u = url.strip()
-            if not u.lower().endswith((".pdf", ".pd")) and ".pdf" not in u.lower():
+            if not u.lower().endswith((".pdf", ".pd")):
                 continue
             if u in seen:
                 continue

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Building a heartbeat loop that never does the same job twice — OL</title>
+<meta name="description" content="A timer-driven agent loop duplicates work unless the journal, the lock and the idempotency key are designed together. A 100-line standard-library implementation, with a test suite that simulates the crash.">
+<link rel="icon" href="/ol-mark.svg" type="image/svg+xml">
+<link rel="canonical" href="https://services.olcontrol.com/writing/agent-heartbeat-idempotency/">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<main>
+
+<p><a href="/">← OL</a></p>
+
+<h1>Building a heartbeat loop that never does the same job twice</h1>
+
+<p class="lead">A timer-driven worker — a cron job, a queue consumer, an agent that wakes every few minutes — has one failure mode that costs more than every other bug combined: it repeats an action it already performed. Sending the same invoice twice, charging the same card twice, posting the same reply twice. This is a walkthrough of the smallest design that does not do that, in about a hundred lines of Python with no dependencies, plus the test suite that simulates the crash everyone forgets to test.</p>
+
+<h2>Prerequisites</h2>
+<ul>
+  <li>Python 3.9 or newer. Nothing else — no frameworks, no database server.</li>
+  <li>A rough idea of what a file descriptor and an <code>fsync</code> are. If not, read the comments in the code; that is where they are explained.</li>
+</ul>
+
+<h2>Step 1 — The queue is a file, so a restart loses nothing</h2>
+
+<p>The tempting design keeps the to-do list in memory and pops from it. Then the process exits, and the list is gone — or worse, it is rebuilt from scratch and every unit is "new" again. Put the queue in a file and make its order deterministic:</p>
+
+<pre><code>[
+  {"key": "send-day-2",  "action": "send_batch", "payload": {"batch": 2}},
+  {"key": "probe-seao",  "action": "probe"},
+  {"key": "price-check", "action": "check"}
+]</code></pre>
+
+<p>Every unit carries a <code>key</code>. The key is the identity of the work, not of the attempt: <code>send-day-2</code> is the same job whether it runs at 08:00 or 08:07 after a crash. Without a stable key there is nothing to deduplicate against, and no amount of locking will save you.</p>
+
+<h2>Step 2 — The journal is the only state</h2>
+
+<p>Nothing else is allowed to remember what happened. Each tick reads the journal, and the journal is an append-only file of one JSON object per line:</p>
+
+<pre><code>{"at": "2026-11-30T08:00:04-0500", "key": "send-day-2", "did": "send_batch", "result": "ok"}</code></pre>
+
+<pre><code>def read_journal(path):
+    """Return (rows, done_keys). Tolerates a torn last line from a crash mid-write."""
+    rows, done = [], set()
+    if not os.path.exists(path):
+        return rows, done
+    with open(path) as fh:
+        for line in fh:
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                row = json.loads(line)
+            except json.JSONDecodeError:
+                continue          # torn tail: the write died mid-line, ignore it
+            rows.append(row)
+            if row.get("result") == "ok":
+                done.add(row["key"])
+    return rows, done</code></pre>
+
+<p>Two details matter more than they look. First, only <code>result == "ok"</code> counts as done — a row recording a failed attempt must not mark the work finished, or a transient network error silently becomes a permanent skip. Second, a torn final line is skipped rather than crashing the reader: a process that appends can die mid-write, and a reader that raises on that line turns one lost row into a permanently broken loop.</p>
+
+<h2>Step 3 — Make the append durable before you trust it</h2>
+
+<pre><code>def append_row(path, row):
+    data = (json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n").encode()
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o644)
+    try:
+        os.write(fd, data)
+        os.fsync(fd)
+    finally:
+        os.close(fd)</code></pre>
+
+<p><code>O_APPEND</code> makes the kernel place the write at the end of the file atomically, so two writers cannot overwrite each other's lines. <code>fsync</code> is what turns "the row is in the page cache" into "the row survives a power cut". Opening, writing and closing in one function also avoids the classic bug of holding a buffered handle open across a long-running action: the process is killed, the buffer never flushes, and the journal claims work that never happened.</p>
+
+<h2>Step 4 — One lock, held for the length of a tick</h2>
+
+<p>Timers overlap. A tick that takes ninety seconds on a two-minute schedule is fine until one takes two minutes and five, and then two of them are reading the journal at once and both see the same "next" unit. An advisory lock costs one line:</p>
+
+<pre><code>lock = open(lock_path, "a+")
+try:
+    fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+except BlockingIOError:
+    return {"skipped": "another tick holds the lock"}</code></pre>
+
+<p>Non-blocking is deliberate. A tick that queues up behind a slow tick is how you get a thundering herd of catch-up runs after a pause; a tick that exits immediately is a tick that costs nothing.</p>
+
+<h2>Step 5 — Choose the next unit deterministically</h2>
+
+<pre><code>def next_unit(queue, done):
+    for unit in queue:
+        if unit["key"] not in done:
+            return unit
+    return None</code></pre>
+
+<p>First unattempted unit in file order. No randomness, no "priority" scoring that changes between reads — deterministic selection is what makes the loop's behaviour auditable after the fact. When <code>next_unit</code> returns <code>None</code>, the tick writes nothing and prints nothing. Silence is the correct output for a quiet tick; a loop that emits "nothing to do" every two minutes trains its operator to ignore it.</p>
+
+<h2>Step 6 — The honest failure mode: at-least-once, not exactly-once</h2>
+
+<p>Now the part most tutorials skip. There is a window between the side effect happening and the journal row landing. If the process dies inside that window, the next tick re-runs the unit. You cannot close that window with local files, because the side effect — an email, a payment, a webhook — is not in the same transaction as the file write.</p>
+
+<p>So do not pretend to have exactly-once. Design for <strong>at-least-once delivery plus an idempotent action</strong>: the action itself must understand the key. That means a send that records its provider message id against the key before retrying, a charge that passes the key as the processor's idempotency key, a post that checks for its own key first. The loop guarantees the unit is attempted at least once and never marked done by accident. The action guarantees that the second attempt is harmless.</p>
+
+<p>The test suite demonstrates the window rather than hand-waving it:</p>
+
+<pre><code>$ STOP_AFTER_ACTION=1 python3 heartbeat.py --queue queue.json --journal journal.jsonl
+{"crashed": "send-day-2"}
+# journal is empty; the next tick returns {"ran": "send-day-2"} — a duplicate the action must absorb</code></pre>
+
+<h2>Step 7 — Prove it, including the crash</h2>
+
+<p>Five tests, no third-party test runner. The interesting ones are the crash simulation and the mutation check.</p>
+
+<pre><code>$ python3 test_heartbeat.py
+PASS test_crash_before_journal_repeats_the_unit_but_never_skips_it
+PASS test_empty_queue_is_silent_not_busy
+PASS test_one_tick_does_one_unit
+PASS test_second_tick_never_repeats_an_action
+PASS test_torn_tail_is_ignored_and_lock_respected
+
+5 passed, 0 failed</code></pre>
+
+<p>A green suite proves nothing until it can go red. Replacing the deduplication predicate with <code>if True:</code> — a one-line mutation — produces this, measured on the same files:</p>
+
+<pre><code>FAIL test_empty_queue_is_silent_not_busy: {'ran': 'send-day-2'}
+FAIL test_second_tick_never_repeats_an_action: {'ran': 'send-day-2'}
+
+3 passed, 2 failed</code></pre>
+
+<p>If your suite stays green under that mutation, it is testing the plumbing and not the promise. The deduplication predicate is the one line in this design that must be covered by a test that fails without it.</p>
+
+<h2>When this design is wrong</h2>
+
+<p>This is right for a single-host loop with a handful of units per minute. It is wrong the moment any of these is true: more than one machine runs the loop (a flock on a local file is not a distributed lock), units need fan-out and retry backoff, or the side effect cannot be made idempotent — in which case you need a real queue with a transactional outbox, not a smarter file.</p>
+
+<p>The rule that survives the upgrade: the state that decides what to do next and the record of what was done must live in the same durable place, and the action must know its own key.</p>
+
+<hr>
+
+<p><small>The code on this page is the code that produced the output above: <a href="heartbeat.py">heartbeat.py</a> and <a href="test_heartbeat.py">test_heartbeat.py</a>. MIT licensed; copy it.</small></p>
+
+<p><small>OL builds automation that survives being restarted. <a href="mailto:support@olcontrol.com">support@olcontrol.com</a></small></p>
+
+</main>
+</body>
+</html>

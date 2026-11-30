@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Fix a PDF's title and language — free, in your browser · OL Services</title>
+<meta name="description" content="Free tool: writes the document title, the language and the display-title flag into a PDF, without the file leaving your computer. Measured on the 60 federal tender PDFs open on 2026-11-30: 43 had no title, 24 no language; 52 files improved, 0 structure lost.">
+<link rel="icon" href="../ol-mark.svg" type="image/svg+xml">
+<link rel="canonical" href="https://services.olcontrol.com/en/fix-pdf.html">
+<link rel="alternate" hreflang="fr-CA" href="https://services.olcontrol.com/fix-pdf.html">
+<link rel="alternate" hreflang="en-CA" href="https://services.olcontrol.com/en/fix-pdf.html">
+<link rel="alternate" hreflang="x-default" href="https://services.olcontrol.com/fix-pdf.html">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+
+<header class="masthead">
+  <div class="wrap mast">
+    <a class="brand" href="./">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <rect width="120" height="120" rx="18" fill="#183A5C"/>
+        <g fill="none" stroke="#fff" stroke-width="8.5" stroke-linecap="square" stroke-linejoin="miter">
+          <circle cx="44" cy="60" r="22"/><path d="M86.5 38 V82 H98"/>
+        </g>
+      </svg>
+      <span class="lock"><b>OL Services</b>
+        <span class="div">a division of OL&nbsp;/ une division de OL</span>
+        <span class="city">Montréal</span></span>
+    </a>
+    <div class="lang" aria-label="Language">
+      <a href="../fix-pdf.html" hreflang="fr-CA" lang="fr-CA">FR</a>
+      <a href="fix-pdf.html" hreflang="en-CA" aria-current="true">EN</a>
+    </div>
+  </div>
+  <nav class="wrap xnav" aria-label="Sections">
+    <a href="index.html#prices">Prices</a>
+    <a href="a11y-screen.html">PDF check</a>
+    <a class="now" href="fix-pdf.html">Fix a PDF</a>
+    <a class="out" href="index.html#start">Get a price&nbsp;→</a>
+  </nav>
+</header>
+
+<main id="top" class="wrap">
+  <section class="hero" style="grid-template-columns:1fr;padding-bottom:10px">
+    <div class="hero-copy">
+      <p class="kicker">Free tool · nothing uploaded · measured 2026-11-30</p>
+      <h1 style="max-width:30ch">Fix a PDF's title and language, in your browser.</h1>
+      <p class="lede">Of the <strong>60 PDFs</strong> attached to federal tender notices
+        <strong>open on 2026-11-30</strong>, <strong>43 had no document title</strong> and
+        <strong>24 declared no language</strong>. Those are the first two things a screen reader
+        announces, and the two a machine check flags most often. This tool writes them — title, language,
+        and the display-title flag — <strong>without the file leaving your computer</strong>: everything
+        runs in the page, in JavaScript.</p>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-bottom:8px">
+    <div class="grid3" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:18px 0">
+      <div><b style="font-size:1.6rem">60</b><br><small>real federal files run through the tool</small></div>
+      <div><b style="font-size:1.6rem">52</b><br><small>files where at least one defect disappeared</small></div>
+      <div><b style="font-size:1.6rem">0</b><br><small>structure trees or text layers lost</small></div>
+      <div><b style="font-size:1.6rem">2</b><br><small>files refused (password-protected)</small></div>
+    </div>
+    <p><small>Re-measured with the same check as <a href="a11y-screen.html">the audit page</a>: across the
+      58 processable files, <code>no_title</code> falls from 43 to 0 and <code>no_lang</code> from 24 to 0.
+      The defects that remain — untagged structure, missing alt text, reading order — cannot be fixed by a
+      metadata tool, and this tool does not pretend otherwise.</small></p>
+  </section>
+
+  <section class="wrap" style="padding:10px 0 26px">
+    <h2 style="margin-top:6px">The file</h2>
+    <form id="fixform" novalidate>
+      <p>
+        <label for="file"><b>Choose a PDF</b></label><br>
+        <input id="file" name="file" type="file" accept="application/pdf,.pdf" required>
+      </p>
+      <p>
+        <label for="title"><b>Document title</b> <small>(what a screen reader announces on open)</small></label><br>
+        <input id="title" name="title" type="text" maxlength="300" style="width:100%;max-width:52ch" autocomplete="off">
+      </p>
+      <p>
+        <label for="lang"><b>Document language</b></label><br>
+        <select id="lang" name="lang">
+          <option value="en-CA" selected>English (Canada) — en-CA</option>
+          <option value="en-US">English (United States) — en-US</option>
+          <option value="fr-CA">French (Canada) — fr-CA</option>
+          <option value="fr-FR">French (France) — fr-FR</option>
+          <option value="es">Spanish — es</option>
+        </select>
+      </p>
+      <p>
+        <button type="submit" id="go">Fix and download</button>
+      </p>
+      <p id="status" role="status" aria-live="polite"><small>Nothing is uploaded: the file is read in memory by this page and the result is saved by your browser.</small></p>
+    </form>
+  </section>
+
+  <section class="wrap" style="padding-bottom:26px">
+    <h2>What it does, and what it does not</h2>
+    <p><b>It does</b> exactly three things: it writes <code>/Title</code> into the document metadata, it
+      writes the language (<code>/Lang</code>) into the catalogue, and it sets
+      <code>/DisplayDocTitle</code> so the window bar shows the title instead of the file name. It also
+      records “OL metadata fixer” as producer and updates the modification date, so the file does not
+      become anonymous after the edit.</p>
+    <p><b>It does not</b> — and no tool of this kind does — tag structure, reading order, table headers or
+      image alt text. Those are fixed in the application that produced the document, by a person who can
+      see the layout. A machine check is not a conformance ruling: neither this page nor the audit page
+      claims PDF/UA or WCAG 2.2.</p>
+    <p><b>Protected files.</b> Two of the 60 measured PDFs are encrypted with restricted permissions. The
+      library then writes a file that never records the changes — and the existing title comes out empty.
+      The tool therefore refuses those files with an explicit message instead of returning a degraded one.
+      The fix belongs in the source document.</p>
+  </section>
+
+  <section class="wrap" style="padding-bottom:40px">
+    <h2>Several files, or a batch with a before/after report</h2>
+    <p>For one document this page is enough and stays free. For a batch — say the attachments of one
+      tender, with the list of corrected files, what still needs review and why — write to
+      <a href="mailto:support@olcontrol.com">support@olcontrol.com</a> with the number of files. You get a
+      quote before any work, and the report names every file with its before and after state.</p>
+    <p><a href="a11y-screen.html">See the public measurement: 58 of 60 federal tender PDFs fail at least
+      one machine accessibility check →</a></p>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p class="legal"><b>OL — Optimization and Logistics</b> · Montréal, Québec · <b>NEQ</b> 2270669312 ·
+       <b>GST</b> 81902 9992 RT0001 · <b>QST</b> 4024451921 TQ0002<br>
+       Tool provided as is, without warranty; it is not legal advice and not a conformance attestation.
+       <code>pdf-lib</code> library (MIT), served from this site.</p>
+    <nav aria-label="Footer">
+      <a href="./">Home</a><a href="a11y-screen.html">PDF check</a><a href="pay.html">Payment</a>
+      <a href="privacy.html">Privacy</a><a href="../fix-pdf.html" hreflang="fr-CA" lang="fr-CA">Français</a>
+    </nav>
+    <p class="copy">© 2026 OL — Optimization and Logistics.</p>
+  </div>
+</footer>
+
+<script src="../assets/pdf-lib.min.js" defer></script>
+<script src="../assets/pdfmeta.js" defer></script>
+<script defer>
+(function () {
+  var form = document.getElementById("fixform");
+  var input = document.getElementById("file");
+  var titleEl = document.getElementById("title");
+  var langEl = document.getElementById("lang");
+  var statusEl = document.getElementById("status");
+  var go = document.getElementById("go");
+  var touched = false;
+
+  titleEl.addEventListener("input", function () { touched = true; });
+  input.addEventListener("change", function () {
+    var f = input.files && input.files[0];
+    if (f && !touched) titleEl.value = window.olTitleFromName ? window.olTitleFromName(f.name) : "";
+  });
+
+  function say(html) { statusEl.innerHTML = html; }
+
+  form.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    var f = input.files && input.files[0];
+    if (!f) { say("<small>Choose a PDF file first.</small>"); return; }
+    if (!window.PDFLib || !window.olFixPdfMeta) { say("<small>The library did not load. Reload the page.</small>"); return; }
+    go.disabled = true;
+    say("<small>Working…</small>");
+    try {
+      var buf = new Uint8Array(await f.arrayBuffer());
+      var res = await window.olFixPdfMeta(window.PDFLib, buf, {
+        title: titleEl.value, language: langEl.value, displayDocTitle: true
+      });
+      var blob = new Blob([res.bytes], { type: "application/pdf" });
+      var url = URL.createObjectURL(blob);
+      var base = f.name.replace(/\.pdf$/i, "");
+      var a = document.createElement("a");
+      a.href = url; a.download = base + "-meta.pdf";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 30000);
+      say("<small><b>Done.</b> Fields written: " + res.applied.join(", ") +
+          ". The downloaded file is <code>" + base + "-meta.pdf</code>. " +
+          "Structure, reading order and alt text are untouched.</small>");
+    } catch (err) {
+      if (err && err.code === "PROTECTED") {
+        say("<small><b>Protected file.</b> This PDF is encrypted: the changes cannot be saved without degrading it. Fix it in the source document.</small>");
+      } else {
+        say("<small><b>This file could not be read.</b> It may be corrupt or in a format the library does not support. No file was produced.</small>");
+      }
+    } finally {
+      go.disabled = false;
+    }
+  });
+})();
+</script>
+</body>
+</html>

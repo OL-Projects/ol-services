@@ -263,4 +263,23 @@
     <xhtml:link rel="alternate" hreflang="en-CA" href="https://services.olcontrol.com/en/loi96-website.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://services.olcontrol.com/loi96-site-web.html"/>
   </url>
+  <!-- Free browser-side metadata fixer: title, language, display-title (bilingual pair). -->
+  <url>
+    <loc>https://services.olcontrol.com/fix-pdf.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://services.olcontrol.com/fix-pdf.html"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://services.olcontrol.com/en/fix-pdf.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://services.olcontrol.com/fix-pdf.html"/>
+  </url>
+  <url>
+    <loc>https://services.olcontrol.com/en/fix-pdf.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://services.olcontrol.com/fix-pdf.html"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://services.olcontrol.com/en/fix-pdf.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://services.olcontrol.com/fix-pdf.html"/>
+  </url>
 </urlset>

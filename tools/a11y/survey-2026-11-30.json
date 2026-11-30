@@ -4,14 +4,15 @@
   "summary": {
     "screened": 60,
     "downloaded_but_unreadable": 0,
-    "fail": 20,
-    "review": 39,
-    "no_machine_detected_issues": 1,
+    "fail": 15,
+    "review": 43,
+    "no_machine_detected_issues": 2,
     "not_tagged": 10,
     "no_text_layer": 1,
     "no_title": 43,
     "no_lang": 24,
-    "images_without_alt": 45,
+    "images_without_alt": 13,
+    "images_unmarked": 13,
     "distinct_buyers": 16,
     "pages_total": 2132
   },
@@ -30,12 +31,14 @@
       "language": "EN-CA",
       "images": 29,
       "images_with_alt": 0,
-      "verdict": "FAIL",
+      "verdict": "REVIEW",
       "local": "cache/tender-a11y/01.pdf",
       "codes": [
-        "images_without_alt",
         "no_title"
-      ]
+      ],
+      "images_artifact": 29,
+      "images_in_figure": 0,
+      "images_unmarked": 0
     },
     {
       "url": "https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/112231/w8486-260530-b---rfso-eng_0.pdf",
@@ -49,16 +52,18 @@
       "pages": 57,
       "tagged": true,
       "language": null,
-      "images": 2,
-      "images_with_alt": 0,
+      "images": 3,
+      "images_with_alt": 5,
       "verdict": "REVIEW",
       "local": "cache/tender-a11y/02.pdf",
       "codes": [
-        "images_without_alt",
         "no_lang",
         "no_outline",
         "no_title"
-      ]
+      ],
+      "images_artifact": 0,
+      "images_in_figure": 3,
+      "images_unmarked": 0
     },
     {
       "url": "https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/113714/10.-en_rfq_w1568tk-27-0069_op-natk-27.01-tmst-losv-jan-feb.pdf",
@@ -72,15 +77,18 @@
       "pages": 55,
       "tagged": true,
       "language": "en",
-      "images": 5,
+      "images": 14,
       "images_with_alt": 0,
-      "verdict": "REVIEW",
+      "verdict": "FAIL",
       "local": "cache/tender-a11y/03.pdf",
       "codes": [
-        "images_without_alt",
+        "images_unmarked",
         "no_outline",
         "no_title"
-      ]
+      ],
+      "images_artifact": 0,
+      "images_in_figure": 0,
+      "images_unmarked": 14
     },
     {
       "url": "https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/114992/rfp-%28e-t8493-26-0017_-1-brake-assemblies-11-27-26.pdf",
@@ -95,12 +103,15 @@
       "tagged": true,
       "language": "en",
       "images": 33,
-      "images_with_alt": 0,
-      "verdict": "FAIL",
+      "images_with_alt": 2,
+      "verdict": "REVIEW",
       "local": "cache/tender-a11y/04.pdf",
       "codes": [
-        "images_without_alt"
-      ]
+        "images_unmarked"
+      ],
+      "images_artifact": 31,
+      "images_in_figure": 0,
+      "images_unmarked": 2
     },
     {
       "url": "https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/114461/5576673---rfp---vacuum-breakers---bci.pdf",
@@ -116,11 +127,14 @@
       "language": "en",
       "images": 20,
       "images_with_alt": 0,
-      "verdict": "FAIL",
+      "verdict": "REVIEW",
       "local": "cache/tender-a11y/05.pdf",
       "codes": [
-        "images_without_alt"
-      ]
+        "images_unmarked"
+      ],
+      "images_artifact": 17,
+      "images_in_figure": 0,
+      "images_unmarked": 3
     },
     {
       "url": "https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/114936/annex-sor-and-osd-en---w8482-275277-b.pdf",
@@ -141,7 +155,10 @@
       "codes": [
         "no_lang",
         "not_tagged"
-      ]
+      ],
+      "images_artifact": 0,
+      "images_in_figure": 0,
+      "images_unmarked": 0
     },
     {
       "url": "https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/114936/rfp---en---w8482-275277-b.pdf",
@@ -160,11 +177,13 @@
       "verdict": "REVIEW",
       "local": "cache/tender-a11y/07.pdf",
       "codes": [
-        "images_without_alt",
         "no_lang",
         "no_outline",
         "no_title"
-      ]
+      ],
+      "images_artifact": 1,
+      "images_in_figure": 0,
+      "images_unmarked": 0
     },
     {
       "url": "https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/114801/2027-00280-request-for-standing-offer.pdf",
@@ -183,9 +202,11 @@
       "verdict": "REVIEW",
       "local": "cache/tender-a11y/08.pdf",
       "codes": [
-        "images_without_alt",
         "no_title"
-      ]
+      ],
+      "images_artifact": 2,
+      "images_in_figure": 0,
+      "images_unmarked": 0
     },
     {
       "url": "https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/114993/rfp---ps6795-gcims-business-and-financial-requirement.pdf",
@@ -204,9 +225,13 @@
       "verdict": "REVIEW",
       "local": "cache/tender-a11y/09.pdf",
       "codes": [
+        "images_unmarked",
         "images_without_alt",
         "no_title"
-      ]
+      ],
+      "images_artifact": 0,
+      "images_in_figure": 2,
+      "images_unmarked": 3
     },
     {
       "url": "https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/114969/attachment-3---schedule-2---privacy-obligations-for-tier-2.pdf",
@@ -221,13 +246,16 @@
       "tagged": true,
       "language": "en",
       "images": 2,
-      "images_with_alt": 0,
+      "images_with_alt": 2,
       "verdict": "REVIEW",
       "local": "cache/tender-a11y/10.pdf",
       "codes": [
-        "images_without_alt",
+        "images_unmarked",
         "no_title"
-      ]
+      ],
+      "images_artifact": 0,
+      "images_in_figure": 0,
+      "images_unmarked": 2
     },
     {
       "url": "https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/114969/w0046-26-0028_rfp-b_en.pdf",
@@ -250,7 +278,10 @@
         "no_lang",
         "no_outline",
         "no_title"
-      ]
+      ],
+      "images_artifact": 0,
+      "images_in_figure": 3,
+      "images_unmarked": 0
     },
     {
       "url": "https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/114969/attachment-2---schedule-1---security-obligations-for-commercial-cloud.pdf",
@@ -265,14 +296,17 @@
       "tagged": true,
       "language": "en",
       "images": 2,
-      "images_with_alt": 0,
+      "images_with_alt": 3,
       "verdict": "REVIEW",
       "local": "cache/tender-a11y/12.pdf",
       "codes": [
-        "images_without_alt",
+        "images_unmarked",
         "no_outline",
         "no_title"
-      ]
+      ],
+      "images_artifact": 0,
+      "images_in_figure": 0,
+      "images_unmarked": 2
     },
     {
       "url": "https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/114969/attachment-1---information-technology-security-requirements.pdf",
@@ -287,14 +321,17 @@
       "tagged": true,
       "language": "en",
       "images": 2,
-      "images_with_alt": 0,
+      "images_with_alt": 2,
       "verdict": "REVIEW",
       "local": "cache/tender-a11y/13.pdf",
       "codes": [
-        "images_without_alt",
+        "images_unmarked",
         "no_outline",
         "no_title"
-      ]
+      ],
+      "images_artifact": 0,
+      "images_in_figure": 0,
+      "images_unmarked": 2
     },
     {
       "url": "https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/114893/w8486-270936-rfp-eng.pdf",
@@ -308,7 +345,7 @@
       "pages": 46,
       "tagged": true,
       "language": null,
-      "images": 2,
+      "images": 3,
       "images_with_alt": 0,
       "verdict": "REVIEW",
       "local": "cache/tender-a11y/14.pdf",
@@ -317,7 +354,10 @@
         "no_lang",
         "no_outline",
         "no_title"
-      ]
+      ],
+      "images_artifact": 0,
+      "images_in_figure": 3,
+      "images_unmarked": 0
     },
     {
       "url": "https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/114973/5000097785_rfp_en.pdf",
@@ -336,9 +376,13 @@
       "verdict": "FAIL",
       "local": "cache/tender-a11y/15.pdf",
       "codes": [
+        "images_unmarked",
         "images_without_alt",
         "no_lang"
-      ]
+      ],
+      "images_artifact": 979,
+      "images_in_figure": 1,
+      "images_unmarked": 12
     },
     {
       "url": "https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/114940/30008607---rfq---en.pdf",
@@ -354,11 +398,12 @@
       "language": "en",
       "images": 10,
       "images_with_alt": 0,
-      "verdict": "FAIL",
+      "verdict": "NO MACHINE-DETECTED ISSUES",
       "local": "cache/tender-a11y/16.pdf",
-      "codes": [
-        "images_without_alt"
-      ]
+      "codes": [],
+      "images_artifact": 10,
+      "images_in_figure": 0,
+      "images_unmarked": 0
     },
     {
       "url": "https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/114904/integrity-verification-en.pdf",
@@ -378,7 +423,10 @@
       "local": "cache/tender-a11y/17.pdf",
       "codes": [
         "no_lang"
-      ]
+      ],
+      "images_artifact": 0,
+      "images_in_figure": 0,
+      "images_unmarked": 0
     },
     {
       "url": "https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/114904/itt---5p468-26-0300a.pdf",
@@ -393,14 +441,16 @@
       "tagged": true,
       "language": null,
       "images": 1,
-      "images_with_alt": 0,
+      "images_with_alt": 2,
       "verdict": "REVIEW",
       "local": "cache/tender-a11y/18.pdf",
       "codes": [
-        "images_without_alt",
         "no_lang",
         "no_title"
-      ]
+      ],
+      "images_artifact": 0,
+      "images_in_figure": 1,
+      "images_unmarked": 0
     },
     {
       "url": "https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/114904/2025-121-tender-documents-2026-11-03.pdf",
@@ -414,16 +464,18 @@
       "pages": 198,
       "tagged": false,
       "language": null,
-      "images": 39,
+      "images": 42,
       "images_with_alt": 0,
       "verdict": "FAIL",
       "local": "cache/tender-a11y/19.pdf",
       "codes": [
-        "images_without_alt",
         "no_lang",
         "no_title",
         "not_tagged"
-      ]
+      ],
+      "images_artifact": 9,
+      "images_in_figure": 18,
+      "images_unmarked": 15
     },
     {
       "url": "https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/114904/cchm-2692---2025-121-parc-canada---toiture_plans-ang-fra-26-11-23.pdf",
@@ -442,10 +494,12 @@
       "verdict": "FAIL",
       "local": "cache/tender-a11y/20.pdf",
       "codes": [
-        "images_without_alt",
         "no_lang",
         "not_tagged"
-      ]
+      ],
+      "images_artifact": 0,
+      "images_in_figure": 0,
+      "images_unmarked": 26
     },
     {
       "url": "https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/114925/3000818799---npp.pdf",
@@ -463,7 +517,10 @@
       "images_with_alt": 0,
       "verdict": "NO MACHINE-DETECTED ISSUES",
       "local": "cache/tender-a11y/21.pdf",
-      "codes": []
+      "codes": [],
+      "images_artifact": 0,
+      "images_in_figure": 0,
+      "images_unmarked": 0
     },
     {
       "url": "https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/112369/20261116-eoi---en-81003774.pdf",
@@ -483,7 +540,10 @@
       "local": "cache/tender-a11y/22.pdf",
       "codes": [
         "images_without_alt"
-      ]
+      ],
+      "images_artifact": 0,
+      "images_in_figure": 1,
+      "images_unmarked": 0
     },
     {
       "url": "https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/114857/ised215025---npp.pdf",
@@ -503,7 +563,10 @@
       "local": "cache/tender-a11y/23.pdf",
       "codes": [
         "no_title"
-      ]
+      ],
+      "images_artifact": 0,
+      "images_in_figure": 0,
+      "images_unmarked": 0
     },
     {
       "url": "https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/114899/tc-rfp-t8080-260411-en.pdf",
@@ -522,10 +585,12 @@
       "verdict": "REVIEW",
       "local": "cache/tender-a11y/24.pdf",
       "codes": [
-        "images_without_alt",
         "no_lang",
         "no_title"
-      ]
+      ],
+      "images_artifact": 1,
+      "images_in_figure": 0,
+      "images_unmarked": 0
     },
     {
       "url": "https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/114907/10082374---acan.pdf",
@@ -545,7 +610,10 @@
       "local": "cache/tender-a11y/25.pdf",
       "codes": [
         "no_title"
-      ]
+      ],
+      "images_artifact": 0,
+      "images_in_figure": 0,
+      "images_unmarked": 0
     },
     {
       "url": "https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/113718/10_en_rfq_w1568tk-27-0071_op-natk-27.01-accommodations-mar-apr.pdf",
@@ -566,7 +634,10 @@
       "codes": [
         "no_outline",
         "no_title"
-      ]
+      ],
+      "images_artifact": 0,
+      "images_in_figure": 0,
+      "images_unmarked": 0
     },
     {
       "url": "https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/114861/appendix-2---example-invitation-to-tender-%28itt.pdf",
@@ -580,15 +651,17 @@
       "pages": 21,
       "tagged": false,
       "language": "en-US",
-      "images": 3,
+      "images": 5,
       "images_with_alt": 0,
       "verdict": "FAIL",
       "local": "cache/tender-a11y/27.pdf",
       "codes": [
-        "images_without_alt",
         "no_title",
         "not_tagged"
-      ]
+      ],
+      "images_artifact": 0,
+      "images_in_figure": 0,
+      "images_unmarked": 5
     },
     {
       "url": "https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/114861/itq-stage-1---5p468-26-0331.pdf",
@@ -602,13 +675,16 @@
       "pages": 13,
       "tagged": true,
       "language": "en",
-      "images": 0,
+      "images": 2,
       "images_with_alt": 0,
       "verdict": "REVIEW",
       "local": "cache/tender-a11y/28.pdf",
       "codes": [
         "no_title"
-      ]
+      ],
+      "images_artifact": 2,
+      "images_in_figure": 0,
+      "images_unmarked": 0
     },
     {
       "url": "https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/114851/sow---5p468-26-0222.pdf",
@@ -627,8 +703,11 @@
       "verdict": "REVIEW",
       "local": "cache/tender-a11y/29.pdf",
       "codes": [
-        "images_without_alt"
-      ]
+        "images_unmarked"
+      ],
+      "images_artifact": 2,
+      "images_in_figure": 0,
+      "images_unmarked": 1
     },
     {
       "url": "https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/114851/appendix-1---integrity-provisions.pdf",
@@ -648,7 +727,10 @@
       "local": "cache/tender-a11y/30.pdf",
       "codes": [
         "no_lang"
-      ]
+      ],
+      "images_artifact": 0,
+      "images_in_figure": 0,
+      "images_unmarked": 0
     },
     {
       "url": "https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/114851/itt---5p468-26-0222.pdf",
@@ -662,13 +744,17 @@
       "pages": 37,
       "tagged": true,
       "language": "en",
-      "images": 0,
-      "images_with_alt": 0,
+      "images": 3,
+      "images_with_alt": 3,
       "verdict": "REVIEW",
       "local": "cache/tender-a11y/31.pdf",
       "codes": [
+        "images_unmarked",
         "no_title"
-      ]
+      ],
+      "images_artifact": 2,
+      "images_in_figure": 0,
+      "images_unmarked": 1
     },
     {
       "url": "https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/114821/rfp-en-w684q-27-1145-a_1.pdf",
@@ -682,15 +768,19 @@
       "pages": 46,
       "tagged": true,
       "language": null,
-      "images": 3,
+      "images": 4,
       "images_with_alt": 0,
       "verdict": "REVIEW",
       "local": "cache/tender-a11y/32.pdf",
       "codes": [
+        "images_unmarked",
         "images_without_alt",
         "no_lang",
         "no_title"
-      ]
+      ],
+      "images_artifact": 0,
+      "images_in_figure": 1,
+      "images_unmarked": 3
     },
     {
       "url": "https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/114746/261118_cfsme_0467_hydrantsrfp_eng_cb_0.pdf",
@@ -704,16 +794,18 @@
       "pages": 43,
       "tagged": false,
       "language": null,
-      "images": 2,
+      "images": 3,
       "images_with_alt": 0,
       "verdict": "FAIL",
       "local": "cache/tender-a11y/33.pdf",
       "codes": [
-        "images_without_alt",
         "no_lang",
         "no_title",
         "not_tagged"
-      ]
+      ],
+      "images_artifact": 0,
+      "images_in_figure": 0,
+      "images_unmarked": 3
     },
     {
       "url": "https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/114832/w8482-275852a-rfp-eng.pdf",
@@ -732,10 +824,12 @@
       "verdict": "REVIEW",
       "local": "cache/tender-a11y/34.pdf",
       "codes": [
-        "images_without_alt",
         "no_outline",
         "no_title"
-      ]
+      ],
+      "images_artifact": 1,
+      "images_in_figure": 0,
+      "images_unmarked": 0
     },
     {
       "url": "https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/114832/w8482-275852a-annex-osd-en.pdf",
@@ -755,7 +849,10 @@
       "local": "cache/tender-a11y/35.pdf",
       "codes": [
         "no_title"
-      ]
+      ],
+      "images_artifact": 0,
+      "images_in_figure": 0,
+      "images_unmarked": 0
     },
     {
       "url": "https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/114866/rfp-26-58222_annex-basis-of-payment_en.pdf",
@@ -775,7 +872,10 @@
       "local": "cache/tender-a11y/36.pdf",
       "codes": [
         "no_title"
-      ]
+      ],
+      "images_artifact": 0,
+      "images_in_figure": 0,
+      "images_unmarked": 0
     },
     {
       "url": "https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/114866/final-rfp_26-58222_en.pdf",
@@ -794,10 +894,13 @@
       "verdict": "REVIEW",
       "local": "cache/tender-a11y/37.pdf",
       "codes": [
-        "images_without_alt",
+        "images_unmarked",
         "no_outline",
         "no_title"
-      ]
+      ],
+      "images_artifact": 0,
+      "images_in_figure": 0,
+      "images_unmarked": 4
     },
     {
       "url": "https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/114866/npp_26-58222_en_0.pdf",
@@ -816,9 +919,11 @@
       "verdict": "REVIEW",
       "local": "cache/tender-a11y/38.pdf",
       "codes": [
-        "images_without_alt",
         "no_title"
-      ]
+      ],
+      "images_artifact": 2,
+      "images_in_figure": 0,
+      "images_unmarked": 0
     },
     {
       "url": "https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/114866/rfp-26-58222_evaluation-criteria.pdf",
@@ -837,9 +942,11 @@
       "verdict": "REVIEW",
       "local": "cache/tender-a11y/39.pdf",
       "codes": [
-        "images_without_alt",
         "no_title"
-      ]
+      ],
+      "images_artifact": 2,
+      "images_in_figure": 0,
+      "images_unmarked": 0
     },
     {
       "url": "https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/114777/26-58069_npp_en_fr.pdf",
@@ -858,9 +965,11 @@
       "verdict": "REVIEW",
       "local": "cache/tender-a11y/40.pdf",
       "codes": [
-        "images_without_alt",
         "no_title"
-      ]
+      ],
+      "images_artifact": 4,
+      "images_in_figure": 0,
+      "images_unmarked": 0
     },
     {
       "url": "https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/114777/26-58069_rfp_en.pdf",
@@ -879,10 +988,12 @@
       "verdict": "REVIEW",
       "local": "cache/tender-a11y/41.pdf",
       "codes": [
-        "images_without_alt",
         "no_outline",
         "no_title"
-      ]
+      ],
+      "images_artifact": 1,
+      "images_in_figure": 0,
+      "images_unmarked": 0
     },
     {
       "url": "https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/114732/w6431-270293-b---rfp---short-wave-infrared-camera-%28swir.pdf",
@@ -901,9 +1012,11 @@
       "verdict": "REVIEW",
       "local": "cache/tender-a11y/42.pdf",
       "codes": [
-        "images_without_alt",
         "no_title"
-      ]
+      ],
+      "images_artifact": 2,
+      "images_in_figure": 0,
+      "images_unmarked": 0
     },
     {
       "url": "https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/114745/5000098050_rfp_en.pdf",
@@ -919,12 +1032,16 @@
       "language": null,
       "images": 974,
       "images_with_alt": 0,
-      "verdict": "FAIL",
+      "verdict": "REVIEW",
       "local": "cache/tender-a11y/43.pdf",
       "codes": [
+        "images_unmarked",
         "images_without_alt",
         "no_lang"
-      ]
+      ],
+      "images_artifact": 971,
+      "images_in_figure": 1,
+      "images_unmarked": 2
     },
     {
       "url": "https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/114765/202605982---rfp-%28en.pdf",
@@ -945,7 +1062,10 @@
       "codes": [
         "images_without_alt",
         "no_lang"
-      ]
+      ],
+      "images_artifact": 123,
+      "images_in_figure": 10,
+      "images_unmarked": 0
     },
     {
       "url": "https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/114736/pr278583---1000577031---npp.pdf",
@@ -966,7 +1086,10 @@
       "codes": [
         "no_lang",
         "not_tagged"
-      ]
+      ],
+      "images_artifact": 0,
+      "images_in_figure": 0,
+      "images_unmarked": 0
     },
     {
       "url": "https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/114736/pr278583---1000577031---rfp.pdf",
@@ -980,16 +1103,18 @@
       "pages": 58,
       "tagged": false,
       "language": null,
-      "images": 6,
+      "images": 8,
       "images_with_alt": 0,
       "verdict": "FAIL",
       "local": "cache/tender-a11y/46.pdf",
       "codes": [
-        "images_without_alt",
         "no_lang",
         "no_title",
         "not_tagged"
-      ]
+      ],
+      "images_artifact": 0,
+      "images_in_figure": 0,
+      "images_unmarked": 8
     },
     {
       "url": "https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/114736/pr278583---1000577031---category_categorie-1.pdf",
@@ -1008,10 +1133,12 @@
       "verdict": "FAIL",
       "local": "cache/tender-a11y/47.pdf",
       "codes": [
-        "images_without_alt",
         "no_lang",
         "not_tagged"
-      ]
+      ],
+      "images_artifact": 0,
+      "images_in_figure": 0,
+      "images_unmarked": 6
     },
     {
       "url": "https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/114736/pr278583---1000577031---floors-plans_plan-detage.pdf",
@@ -1030,11 +1157,13 @@
       "verdict": "FAIL",
       "local": "cache/tender-a11y/48.pdf",
       "codes": [
-        "images_without_alt",
         "no_text_layer",
         "no_title",
         "not_tagged"
-      ]
+      ],
+      "images_artifact": 0,
+      "images_in_figure": 0,
+      "images_unmarked": 8
     },
     {
       "url": "https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/114817/t8080-260542---rfp_en-%281.pdf",
@@ -1056,7 +1185,10 @@
         "images_without_alt",
         "no_lang",
         "no_title"
-      ]
+      ],
+      "images_artifact": 1,
+      "images_in_figure": 7,
+      "images_unmarked": 0
     },
     {
       "url": "https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/114772/24--317632-npp-english.pdf",
@@ -1072,12 +1204,14 @@
       "language": "en",
       "images": 6,
       "images_with_alt": 0,
-      "verdict": "FAIL",
+      "verdict": "REVIEW",
       "local": "cache/tender-a11y/50.pdf",
       "codes": [
-        "images_without_alt",
         "no_title"
-      ]
+      ],
+      "images_artifact": 6,
+      "images_in_figure": 0,
+      "images_unmarked": 0
     },
     {
       "url": "https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/114852/9f055-20260122-ddp_etude-sur-larchitecture-logistique-a-la-surface-lunaire.pdf",
@@ -1099,7 +1233,10 @@
         "images_without_alt",
         "no_lang",
         "no_title"
-      ]
+      ],
+      "images_artifact": 2,
+      "images_in_figure": 1,
+      "images_unmarked": 0
     },
     {
       "url": "https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/114852/9f055-20260122-rfp_lunar-surface-logistics-architecture-study.pdf",
@@ -1121,7 +1258,10 @@
         "images_without_alt",
         "no_lang",
         "no_title"
-      ]
+      ],
+      "images_artifact": 2,
+      "images_in_figure": 1,
+      "images_unmarked": 0
     },
     {
       "url": "https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/114719/261113_caawc_270442_npp_en_fr.pdf",
@@ -1141,7 +1281,10 @@
       "local": "cache/tender-a11y/53.pdf",
       "codes": [
         "no_title"
-      ]
+      ],
+      "images_artifact": 0,
+      "images_in_figure": 0,
+      "images_unmarked": 0
     },
     {
       "url": "https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/114719/20261026_caawc_270442_rfp_en.pdf",
@@ -1155,14 +1298,17 @@
       "pages": 46,
       "tagged": true,
       "language": "en",
-      "images": 0,
+      "images": 1,
       "images_with_alt": 0,
       "verdict": "REVIEW",
       "local": "cache/tender-a11y/54.pdf",
       "codes": [
         "no_outline",
         "no_title"
-      ]
+      ],
+      "images_artifact": 1,
+      "images_in_figure": 0,
+      "images_unmarked": 0
     },
     {
       "url": "https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/114834/w0106-26bp10-a---rfp-catering-services-r-de-chaud-%28en.pdf",
@@ -1176,16 +1322,18 @@
       "pages": 38,
       "tagged": false,
       "language": null,
-      "images": 2,
+      "images": 6,
       "images_with_alt": 0,
       "verdict": "FAIL",
       "local": "cache/tender-a11y/55.pdf",
       "codes": [
-        "images_without_alt",
         "no_lang",
         "no_outline",
         "not_tagged"
-      ]
+      ],
+      "images_artifact": 0,
+      "images_in_figure": 0,
+      "images_unmarked": 6
     },
     {
       "url": "https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/114697/w8485-279721-lmt-tools%28eng-v5-combined.pdf",
@@ -1207,7 +1355,10 @@
         "images_without_alt",
         "no_outline",
         "no_title"
-      ]
+      ],
+      "images_artifact": 0,
+      "images_in_figure": 1,
+      "images_unmarked": 0
     },
     {
       "url": "https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/114579/26-58234_acan_sweating-thermal-manikin-system_final_en.pdf",
@@ -1227,7 +1378,10 @@
       "local": "cache/tender-a11y/57.pdf",
       "codes": [
         "no_title"
-      ]
+      ],
+      "images_artifact": 0,
+      "images_in_figure": 0,
+      "images_unmarked": 0
     },
     {
       "url": "https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/114713/rfp-eng-nov-25-vf.pdf",
@@ -1246,10 +1400,12 @@
       "verdict": "REVIEW",
       "local": "cache/tender-a11y/58.pdf",
       "codes": [
-        "images_without_alt",
         "no_outline",
         "no_title"
-      ]
+      ],
+      "images_artifact": 2,
+      "images_in_figure": 0,
+      "images_unmarked": 0
     },
     {
       "url": "https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/114713/npp_26-58171_en.pdf",
@@ -1268,9 +1424,11 @@
       "verdict": "REVIEW",
       "local": "cache/tender-a11y/59.pdf",
       "codes": [
-        "images_without_alt",
         "no_title"
-      ]
+      ],
+      "images_artifact": 2,
+      "images_in_figure": 0,
+      "images_unmarked": 0
     },
     {
       "url": "https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/114706/202702809---english-rfp.pdf",
@@ -1291,8 +1449,12 @@
       "codes": [
         "images_without_alt",
         "no_lang"
-      ]
+      ],
+      "images_artifact": 120,
+      "images_in_figure": 18,
+      "images_unmarked": 0
     }
   ],
-  "errors": []
+  "errors": [],
+  "correction": "2026-11-30: re-scored with pdf_a11y_audit.py's corrected alt-text classifier, which judges alt status from the marked-content sequence enclosing each image placement (decorative /Artifact exempt, /Figure content requires /Alt, unmarked placements flagged as a structure gap) instead of counting raw image XObjects. The prior count double-counted decorative headers/rules as missing alt text."
 }

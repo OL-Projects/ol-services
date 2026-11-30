@@ -1,0 +1,32 @@
+{
+  "pack_name": "Procurement & Estimating Icons",
+  "count": 24,
+  "style": "24x24 viewBox, stroke-based, currentColor, stroke-width 1.5, round caps/joins",
+  "icons": [
+    "bar-chart",
+    "blueprint",
+    "budget-coin",
+    "calculator",
+    "calendar-flag",
+    "checklist",
+    "clipboard",
+    "contract",
+    "crane",
+    "document-stack",
+    "envelope",
+    "excavator",
+    "flag-pin",
+    "gavel",
+    "hard-hat",
+    "invoice",
+    "level",
+    "measuring-tape",
+    "ruler",
+    "scaffolding",
+    "shield-check",
+    "signature",
+    "tape-measure-roll",
+    "toolbox"
+  ],
+  "xmllint_failures": []
+}

@@ -470,6 +470,11 @@ def build_pdf():
         canvas.drawRightString(letter[0] - 0.75 * inch, 0.55 * inch, f"Page {doc.page}")
         canvas.restoreState()
 
+    # Deterministic PDF bytes without lying about the date: reportlab reads
+    # SOURCE_DATE_EPOCH when set, so a rebuild of this content hashes identically
+    # and the published sha256 means something. Verified by building twice.
+    os.environ["SOURCE_DATE_EPOCH"] = "1796058000"  # 2026-11-30 12:00 -05:00
+
     doc = SimpleDocTemplate(out, pagesize=letter,
                             leftMargin=0.75 * inch, rightMargin=0.75 * inch,
                             topMargin=0.7 * inch, bottomMargin=0.75 * inch,

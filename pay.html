@@ -93,7 +93,7 @@
     <div class="hero-copy">
       <p class="kicker">Paiement</p>
       <h1>Payer.</h1>
-      <p class="lede">Deux façons de payer. Dans les deux cas, vous recevez une facture où la TPS et la TVQ
+      <p class="lede">Trois façons de payer. Dans tous les cas, vous recevez une facture où la TPS et la TVQ
          sont indiquées séparément, comme le souhaite votre comptable.</p>
     </div>
   </section>
@@ -120,7 +120,41 @@
       <p>Si vous devez payer par carte d'ici là, dites-le&nbsp;: un lien de paiement direct vous est envoyé le
          jour même.</p>
 
-      <p class="eyebrow" style="margin-top:34px">3 · Quand payer</p>
+      <p class="eyebrow" style="margin-top:34px">3 · USDC sur Solana — sans compte, sans courriel</p>
+      <h2 class="title">Vous payez, le mandat démarre.</h2>
+      <p>Aucune création de compte. Aucune vérification d'identité. Aucun courriel à envoyer. Vous envoyez
+         des USDC (SPL) à l'adresse d'OL ci-dessous et vous inscrivez votre référence de mandat dans le
+         <b>mémo</b> de la transaction. La chaîne est publique&nbsp;: le paiement est la preuve, et le travail
+         commence à la confirmation.</p>
+      <table class="ptable" style="table-layout:auto">
+        <thead><tr><th scope="col">Mandat</th><th scope="col">Prix CAD</th><th scope="col">Taxes</th><th scope="col">USDC à envoyer</th></tr></thead>
+        <tbody>
+          <tr><td data-l="Mandat">Micro-prise de quantités</td><td data-l="Prix CAD" class="time">25,00&nbsp;$</td><td data-l="Taxes" class="time">3,74&nbsp;$</td><td data-l="USDC" class="time"><strong>29 USDC</strong></td></tr>
+          <tr><td data-l="Mandat">Prise de quantités complète (lancement)</td><td data-l="Prix CAD" class="time">74,99&nbsp;$</td><td data-l="Taxes" class="time">11,23&nbsp;$</td><td data-l="USDC" class="time"><strong>87 USDC</strong></td></tr>
+          <tr><td data-l="Mandat">Audit technique</td><td data-l="Prix CAD" class="time">290,00&nbsp;$</td><td data-l="Taxes" class="time">43,43&nbsp;$</td><td data-l="USDC" class="time"><strong>334 USDC</strong></td></tr>
+        </tbody>
+      </table>
+      <p class="fine">1 USDC = 1 CAD, arrondi au dollar supérieur. Les prix CAD ne changent pas&nbsp;; le montant
+         USDC est leur équivalent taxes incluses (TPS 5&nbsp;%, TVQ 9,975&nbsp;%). Un paiement en SOL est accepté à
+         la valeur du moment, ou écrivez-nous pour le montant exact.</p>
+      <p><b>Adresse de réception (Solana mainnet)&nbsp;:</b><br>
+         <code style="font-size:.95em;word-break:break-all">BfXXnQW6RwaxZACZ4pQTTV4SrCkyKpQPoEgweZxCgCnQ</code><br>
+         <a href="https://solscan.io/account/BfXXnQW6RwaxZACZ4pQTTV4SrCkyKpQPoEgweZxCgCnQ">Vérifier l'adresse sur Solscan →</a></p>
+      <ol class="limits">
+        <li>Envoyez le montant USDC du tableau à l'adresse ci-dessus.</li>
+        <li>Dans le <b>mémo</b> de la transaction, inscrivez&nbsp;: la référence du mandat, votre nom, et où
+            livrer (un lien vers votre plan, ou une adresse de courriel). Exemple&nbsp;:
+            <code>OL-MICRO-2026-001 · M. Tremblay · https://.../plan.pdf</code></li>
+        <li>Le travail démarre à la confirmation. La facture numérotée avec TPS et TVQ séparées est émise le
+            jour même, et la référence du mémo y figure.</li>
+        <li>Aucune réponse&nbsp;? Écrivez la signature de transaction (visible sur Solscan) dans un billet à
+            <a href="https://github.com/OL-Projects/ol-services/issues/new">github.com/OL-Projects/ol-services</a>&nbsp;:
+            elle prouve le paiement à elle seule.</li>
+      </ol>
+      <p class="fine">Le mémo est public et permanent. N'y mettez jamais de numéro de carte, de mot de passe ni
+         de renseignement bancaire — seulement une référence, un nom et un lien.</p>
+
+      <p class="eyebrow" style="margin-top:34px">4 · Quand payer</p>
       <h2 class="title">À la livraison.</h2>
       <p>Prises de quantités et audits&nbsp;: payables à la livraison. Automatisation&nbsp;: les modalités sont
          convenues avant le début du travail et inscrites sur la facture. Rien n'est facturé avant que le

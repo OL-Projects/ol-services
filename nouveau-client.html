@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commencer une prise de quantités — OL Services</title>
+<link rel="canonical" href="https://services.olcontrol.com/">
+<meta name="robots" content="noindex, follow">
+<meta http-equiv="refresh" content="0; url=/?d=&s=">
+</head>
+<body>
+<p><a href="https://services.olcontrol.com/">OL Services — première prise de quantités gratuite</a></p>
+<script>
+// Client-side prefill: /nouveau-client.html?d=<two lines>&s=<offer> -> /?d=..&s=..
+// Why a redirect page: a builder directory or an outside agent posts ONE link, and it must land on
+// the quote form with the work already typed. Static hosts cannot run server-side logic, so the
+// query string is forwarded here. Same contract as js/qs-place.js. Never throws.
+(function () {
+  'use strict';
+  try {
+    var q = new URLSearchParams(window.location.search);
+    var d = (q.get('d') || '').slice(0, 1500), s = (q.get('s') || '').trim();
+    // Only forward a known offer key — never reflect arbitrary input into the destination URL.
+    if (['first', 'full', 'micro', 'audit', 'automation', 'other'].indexOf(s) < 0) s = '';
+    var url = 'https://services.olcontrol.com/';
+    if (d || s) url += '?d=' + encodeURIComponent(d) + (s ? '&s=' + encodeURIComponent(s) : '');
+    var a = document.querySelector('a'); if (a) a.href = url;
+    window.location.replace(url);
+  } catch (e) { window.location.replace('https://services.olcontrol.com/'); }
+})();
+</script>
+</body>
+</html>

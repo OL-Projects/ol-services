@@ -610,7 +610,7 @@
 
       <div class="f">
         <label for="q-name">Votre nom</label>
-        <input id="q-name" name="name" type="text" autocomplete="name" spellcheck="false">
+        <input id="q-name" name="name" type="text" autocomplete="name" spellcheck="false" maxlength="80">
       </div>
 
       <div class="f">
@@ -712,6 +712,22 @@
 
   function clean(s) { return String(s == null ? '' : s).replace(/\r\n?/g, '\n').trim(); }
 
+  // ntfy stores a body of 4096 bytes or more as a FILE ATTACHMENT and the message field becomes a
+  // 35-byte placeholder — measured 2026-12-02. A long detail in typographic French («»—…€) or any
+  // multi-byte text can cross that line, so the payload is fitted here before it is sent.
+  var BUDGET = 3600;
+  function utf8Len(s) {
+    if (window.TextEncoder) return new TextEncoder().encode(s).length;
+    return unescape(encodeURIComponent(s)).length;
+  }
+  function fitDetail(detail, overhead) {
+    var d = detail;
+    while (utf8Len(d) + overhead > BUDGET && d.length > 120) {
+      d = d.slice(0, Math.floor(d.length * 0.9));
+    }
+    return d;
+  }
+
   function build() {
     var s = SERVICES[serviceEl.value] || null;
     var errors = [];
@@ -724,6 +740,8 @@
       errors.push('Ce courriel semble incomplet — vérifiez-le ou laissez le champ vide.');
     }
     if (errors.length) return { ok: false, errors: errors };
+
+    detail = fitDetail(detail, 1100);
 
     var ref = 'OL-' + s.ref;
     var subject = 'Demande de prix ' + ref;
@@ -738,7 +756,7 @@
       'Le mandat :',
       detail,
       '',
-      nameEl.value.trim() ? 'Nom : ' + nameEl.value.trim() : '',
+      nameEl.value.trim() ? 'Nom : ' + clean(nameEl.value).slice(0, 80) : '',
       reply ? 'Courriel de réponse : ' + reply : '',
       '--- fin de la demande ---',
       '',

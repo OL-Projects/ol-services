@@ -591,7 +591,7 @@
 
       <div class="f">
         <label for="q-name">Your name</label>
-        <input id="q-name" name="name" type="text" autocomplete="name" spellcheck="false">
+        <input id="q-name" name="name" type="text" autocomplete="name" spellcheck="false" maxlength="80">
       </div>
 
       <div class="f">
@@ -686,6 +686,22 @@
 
   function clean(s) { return String(s == null ? '' : s).replace(/\r\n?/g, '\n').trim(); }
 
+  // ntfy stores a body of 4096 bytes or more as a FILE ATTACHMENT and the message field becomes a
+  // 35-byte placeholder - measured 2026-12-02. Multi-byte text crosses that line sooner than the
+  // character count suggests, so the payload is fitted here before it is sent.
+  var BUDGET = 3600;
+  function utf8Len(s) {
+    if (window.TextEncoder) return new TextEncoder().encode(s).length;
+    return unescape(encodeURIComponent(s)).length;
+  }
+  function fitDetail(detail, overhead) {
+    var d = detail;
+    while (utf8Len(d) + overhead > BUDGET && d.length > 120) {
+      d = d.slice(0, Math.floor(d.length * 0.9));
+    }
+    return d;
+  }
+
   function build() {
     var s = SERVICES[serviceEl.value] || null;
     var errors = [];
@@ -698,6 +714,8 @@
       errors.push('That email does not look complete — check it, or leave the field empty.');
     }
     if (errors.length) return { ok: false, errors: errors };
+
+    detail = fitDetail(detail, 1100);
 
     var ref = 'OL-' + s.ref;
     var subject = 'Quote request ' + ref;
@@ -712,7 +730,7 @@
       'The job:',
       detail,
       '',
-      nameEl.value.trim() ? 'Name: ' + nameEl.value.trim() : '',
+      nameEl.value.trim() ? 'Name: ' + clean(nameEl.value).slice(0, 80) : '',
       reply ? 'Reply to: ' + reply : '',
       '--- end of request ---',
       '',

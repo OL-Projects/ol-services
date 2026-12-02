@@ -564,7 +564,8 @@
     <p class="eyebrow">11 · Start</p>
     <h2 class="title" id="h-start">Send one plan. Get one fixed price.</h2>
     <p class="lede">Write two lines about the job and attach the plan. The button opens your own email app
-       with everything filled in — nothing is sent from this page.</p>
+       with everything filled in, and also sends the request directly — two paths, so it arrives even
+       with no mail client configured.</p>
 
     <form class="quote" id="quote" novalidate>
       <div class="f">
@@ -601,8 +602,12 @@
       <p class="hint" style="margin:0 0 4px">Plans: attach when you reply.</p>
 
       <div class="actions">
-        <button type="submit" class="send">Open the email and send →</button>
+        <button type="submit" class="send">Send the request →</button>
         <a class="preview" id="q-preview" href="mailto:support@olcontrol.com" hidden>Preview the whole message</a>
+      </div>
+      <div style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden" aria-hidden="true">
+        <label for="q-hp">Leave empty</label>
+        <input id="q-hp" name="website" type="text" tabindex="-1" autocomplete="off">
       </div>
       <p class="err" id="q-err" role="alert"></p>
       <p class="after" id="q-after"></p>
@@ -613,12 +618,13 @@
       </details>
 
       <p class="notice">
-        <strong>What happens to what you type.</strong> This page does not send, store or transmit it: the text
-        is put into an email on <em>your</em> device and you send it yourself. It reaches OL only as an ordinary
-        email to <a href="mailto:support@olcontrol.com">support@olcontrol.com</a>, is used only to answer
-        you and price the job, and is deleted once the job is settled or after 24 months. You can ask for a
-        copy, or the deletion of your information, at any time by writing to that address. Full detail:
-        <a href="privacy.html">Privacy</a>.
+        <strong>What happens to what you type.</strong> The text of your request is delivered to OL through a
+        public message relay (<code>ntfy.sh</code>), encrypted in transit, so that we receive it even when your
+        device has no mail client configured. The relay keeps the message for at most 12 hours and then deletes
+        it; OL copies it onto no server of its own. It is used only to answer you and price the job, and is
+        deleted once the job is settled or after 24 months. You can ask for a copy, or the deletion of your
+        information, at any time by writing to <a href="mailto:support@olcontrol.com">support@olcontrol.com</a>.
+        Full detail: <a href="privacy.html">Privacy</a>.
       </p>
     </form>
 
@@ -710,14 +716,14 @@
       reply ? 'Reply to: ' + reply : '',
       '--- end of request ---',
       '',
-      'Sent from the OL website. This message was composed on my own device;',
-      'the website did not receive a copy.'
+      'Sent from the OL website.'
     ];
     var body = lines.filter(function (l, i) { return !(l === '' && lines[i - 1] === ''); }).join('\n');
     var params = new URLSearchParams();
     params.set('subject', subject);
     params.set('body', body);
-    return { ok: true, href: 'mailto:' + EMAIL + '?' + params.toString(), label: s.label };
+    return { ok: true, href: 'mailto:' + EMAIL + '?' + params.toString(), label: s.label,
+             subject: subject, body: body };
   }
 
   function refresh() {
@@ -732,8 +738,17 @@
     el.addEventListener('input', function () { errEl.textContent = ''; refresh(); });
   });
 
+  // Account-free relay: a plain text POST (no custom header, so no CORS preflight). OL reads it back
+  // with a poll request on the same topic.
+  var DELIVER = 'https://ntfy.sh/ol-leads-6f8a24d1e93b47c5';
+  var hpEl = document.getElementById('q-hp');
+
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
+    if (hpEl && hpEl.value) {
+      afterEl.textContent = 'Request received.';
+      return;
+    }
     var r = build();
     if (!r.ok) {
       errEl.textContent = r.errors.join(' ');
@@ -741,10 +756,25 @@
       return;
     }
     errEl.textContent = '';
-    window.location.href = r.href;
-    afterEl.textContent = 'Your email app should now be open with the request for "' + r.label +
-      '" filled in. If nothing opened, use "Preview the whole message" or write to ' + EMAIL +
-      '. Nothing was sent from this page — press Send in your mail app when you are happy with it.';
+    var payload = r.subject + '\n\n' + r.body;
+    afterEl.textContent = 'Sending…';
+    var done = function (ok) {
+      if (ok) {
+        afterEl.textContent = 'Request sent for "' + r.label + '". OL normally replies the same day. ' +
+          'Have plans to add? Reply to the email you receive, or write to ' + EMAIL + '.';
+      } else {
+        window.location.href = r.href;
+        afterEl.textContent = 'The direct send failed; your email app is opening with the request for "' +
+          r.label + '" already filled in. Otherwise use "Preview the whole message" or write to ' + EMAIL + '.';
+      }
+    };
+    if (window.fetch) {
+      fetch(DELIVER, { method: 'POST', body: payload, mode: 'cors' }).then(function (res) {
+        done(res && res.ok);
+      }).catch(function () { done(false); });
+    } else {
+      done(false);
+    }
   });
 
   refresh();

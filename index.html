@@ -583,7 +583,8 @@
     <p class="eyebrow">11 · Commencer</p>
     <h2 class="title" id="h-start">Envoyez un plan. Recevez un prix fixe.</h2>
     <p class="lede">Écrivez deux lignes sur le mandat et joignez le plan. Le bouton ouvre votre propre
-       application de courriel avec tout rempli — rien n'est envoyé depuis cette page.</p>
+       application de courriel avec tout rempli, et envoie aussi la demande directement — deux chemins,
+       pour que la demande arrive même sans application de courriel configurée.</p>
 
     <form class="quote" id="quote" novalidate>
       <div class="f">
@@ -620,8 +621,12 @@
       <p class="hint" style="margin:0 0 4px">Plans&nbsp;: à joindre quand vous répondrez.</p>
 
       <div class="actions">
-        <button type="submit" class="send">Ouvrir le courriel et envoyer →</button>
+        <button type="submit" class="send">Envoyer la demande →</button>
         <a class="preview" id="q-preview" href="mailto:support@olcontrol.com" hidden>Aperçu du message complet</a>
+      </div>
+      <div style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden" aria-hidden="true">
+        <label for="q-hp">Ne pas remplir</label>
+        <input id="q-hp" name="website" type="text" tabindex="-1" autocomplete="off">
       </div>
       <p class="err" id="q-err" role="alert"></p>
       <p class="after" id="q-after"></p>
@@ -632,12 +637,13 @@
       </details>
 
       <p class="notice">
-        <strong>Ce qui arrive à vos renseignements.</strong> Cette page ne les envoie, ne les stocke et ne les
-        transmet pas&nbsp;: le texte est placé dans un courriel sur votre appareil, que vous envoyez
-        vous-même. OL ne le reçoit que sous forme de courriel ordinaire, l'utilise uniquement pour vous
-        répondre et chiffrer le mandat, et le supprime une fois le dossier réglé ou après 24 mois. Vous pouvez
-        demander une copie ou la suppression de vos renseignements en tout temps en écrivant à la même
-        adresse. Tous les détails&nbsp;: <a href="privacy.html">Confidentialité</a>.
+        <strong>Ce qui arrive à vos renseignements.</strong> Le texte de la demande nous est transmis par un
+        relais de messages public (ntfy.sh), chiffré en transit, afin que nous le recevions même si votre
+        appareil n'a pas de client de courriel configuré. Le relais conserve le message pendant 12 heures au
+        maximum, puis le supprime&nbsp;; OL ne le copie sur aucun serveur qui lui appartient. OL l'utilise
+        uniquement pour vous répondre et chiffrer le mandat, et le supprime une fois le dossier réglé ou après
+        24 mois. Vous pouvez demander une copie ou la suppression de vos renseignements en tout temps en
+        écrivant à la même adresse. Tous les détails&nbsp;: <a href="privacy.html">Confidentialité</a>.
       </p>
     </form>
 
@@ -743,7 +749,8 @@
     var params = new URLSearchParams();
     params.set('subject', subject);
     params.set('body', body);
-    return { ok: true, href: 'mailto:' + EMAIL + '?' + params.toString(), label: s.label };
+    return { ok: true, href: 'mailto:' + EMAIL + '?' + params.toString(), label: s.label,
+             subject: subject, body: body };
   }
 
   function refresh() {
@@ -758,8 +765,17 @@
     el.addEventListener('input', function () { errEl.textContent = ''; refresh(); });
   });
 
+  // Relais sans compte : un POST texte simple (pas d'en-tête personnalisé, donc pas de pré-vérification
+  // CORS). Le message est récupéré par OL avec une requête de lecture sur le même sujet.
+  var DELIVER = 'https://ntfy.sh/ol-leads-6f8a24d1e93b47c5';
+  var hpEl = document.getElementById('q-hp');
+
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
+    if (hpEl && hpEl.value) {
+      afterEl.textContent = 'Demande reçue.';
+      return;
+    }
     var r = build();
     if (!r.ok) {
       errEl.textContent = r.errors.join(' ');
@@ -767,11 +783,26 @@
       return;
     }
     errEl.textContent = '';
-    // Le message part vers le client de courriel du visiteur. Rien ne quitte la page.
-    window.location.href = r.href;
-    afterEl.textContent = 'Votre application de courriel devrait être ouverte avec la demande « ' + r.label +
-      ' » déjà remplie. Si rien ne s\'est ouvert, utilisez « Aperçu du message complet » ou écrivez à ' + EMAIL +
-      '. Rien n\'a été envoyé depuis cette page — appuyez sur Envoyer dans votre application.';
+    var payload = r.subject + '\n\n' + r.body;
+    afterEl.textContent = 'Envoi en cours…';
+    var done = function (ok) {
+      if (ok) {
+        afterEl.textContent = 'Demande envoyée pour « ' + r.label + ' ». OL répond normalement le jour même. ' +
+          'Besoin d\'ajouter les plans ? Répondez au courriel qui vous parviendra, ou écrivez à ' + EMAIL + '.';
+      } else {
+        window.location.href = r.href;
+        afterEl.textContent = 'L\'envoi direct a échoué ; votre application de courriel s\'ouvre avec la ' +
+          'demande « ' + r.label + ' » déjà remplie. Sinon, utilisez « Aperçu du message complet » ou ' +
+          'écrivez à ' + EMAIL + '.';
+      }
+    };
+    if (window.fetch) {
+      fetch(DELIVER, { method: 'POST', body: payload, mode: 'cors' }).then(function (res) {
+        done(res && res.ok);
+      }).catch(function () { done(false); });
+    } else {
+      done(false);
+    }
   });
 
   refresh();

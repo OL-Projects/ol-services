@@ -1,0 +1,27 @@
+{
+  "x402Version": 2,
+  "updatedAt": "2026-12-02T10:22:00Z",
+  "provider": {
+    "name": "OL Services",
+    "url": "https://services.olcontrol.com/"
+  },
+  "resources": [
+    {
+      "resource": "https://won-stuck-guarantees-thin.trycloudflare.com/v1/statcan/series/{vectorId}",
+      "description": "Statistics Canada economic data series as JSON: latest N periods for one StatCan vectorId, fetched live from the WDS API.",
+      "mimeType": "application/json",
+      "method": "GET",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+          "amount": "50000",
+          "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "payTo": "BfXXnQW6RwaxZACZ4pQTTV4SrCkyKpQPoEgweZxCgCnQ",
+          "maxTimeoutSeconds": 300,
+          "extra": { "name": "USDC", "decimals": 6 }
+        }
+      ]
+    }
+  ]
+}

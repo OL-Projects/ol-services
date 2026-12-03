@@ -441,10 +441,12 @@ h2{font:700 20px/1.3 var(--sans,system-ui);margin:34px 0 12px;color:#111827}
 <main class="wrap">
   <div class="badge">OL Services · Montréal</div>
   <h1>Prise de quantités et estimation de plans — première gratuite</h1>
-  <p class="lede">Vous avez des plans PDF et il vous faut les quantités et un chiffrage propre.
-  Je produis la prise de quantités complète : quantités avec taux de pertes, boîtes et moulures,
-  prix unitaires, TPS 5&nbsp;% et TVQ 9,975&nbsp;% calculés — le total est recalculé par ordinateur
-  avant que le document vous parvienne.</p>
+  <p class="lede">OL fait une chose : la prise de quantités chiffrée d'un projet de construction.
+  Je pars des documents <b>publics</b> de l'appel d'offres (SEAO ou CanadaBuys) — <b>vous n'avez aucun plan
+  confidentiel à me confier</b>, seulement le numéro de l'appel d'offres ou deux lignes de description
+  pour un projet privé. Je produis les quantités avec taux de pertes, boîtes et moulures, prix unitaires,
+  TPS 5&nbsp;% et TVQ 9,975&nbsp;% calculés — le total est recalculé par ordinateur avant que le document
+  vous parvienne.</p>
 
   <div class="offer"><b>Première prise de quantités</b> <span>· jusqu'à 1 000 pi² · livrée en 48 h</span>
     <span class="price">Gratuite</span></div>
@@ -456,10 +458,11 @@ h2{font:700 20px/1.3 var(--sans,system-ui);margin:34px 0 12px;color:#111827}
     <span class="price">290 $</span></div>
 
   <ul class="pts">
+    <li><b>Aucun document confidentiel demandé</b> — le numéro d'un appel d'offres public suffit.</li>
     <li>Prix fixe annoncé d'abord — jamais de taux horaire.</li>
     <li>En retard : 50&nbsp;% de rabais.</li>
     <li>Erreurs de quantité ou d'arithmétique corrigées gratuitement, en 24 h, sans limite de temps.</li>
-    <li>Vos plans restent les vôtres : rien n'est vendu, rien n'est partagé.</li>
+    <li>Vos documents restent les vôtres : rien n'est vendu, rien n'est partagé.</li>
   </ul>
 
   <h2>Demander un prix</h2>
@@ -482,10 +485,17 @@ h2{font:700 20px/1.3 var(--sans,system-ui);margin:34px 0 12px;color:#111827}
       </div>
 
       <div class="f">
+        <label for="q-tender">Numéro d'appel d'offres public <span class="hint" style="display:inline;margin:0">(facultatif — SEAO ou CanadaBuys)</span></label>
+        <input id="q-tender" name="tender" type="text" spellcheck="false" maxlength="80"
+          placeholder="Par exemple : 5P468-26-0300/A ou SEAO 2401-26-XX01">
+        <span class="hint" id="q-tender-hint">Je pars des documents déjà publiés. Aucun plan confidentiel à transmettre.</span>
+      </div>
+
+      <div class="f">
         <label for="q-detail">Le mandat <span class="req" aria-hidden="true">*</span></label>
         <textarea id="q-detail" name="detail" required maxlength="1500" aria-describedby="q-detail-hint"
           placeholder="Deux lignes, par exemple : sous-sol 780 pi², PVC + moulures, Laval."></textarea>
-        <span class="hint" id="q-detail-hint">Deux lignes suffisent. Les plans, dépôts de code et fichiers se joignent quand vous répondez.</span>
+        <span class="hint" id="q-detail-hint">Deux lignes suffisent. Pour un projet privé, décrivez la pièce ; pour un appel d'offres, le numéro suffit — aucun fichier à joindre.</span>
       </div>
 
       <div class="f">
@@ -498,7 +508,7 @@ h2{font:700 20px/1.3 var(--sans,system-ui);margin:34px 0 12px;color:#111827}
         <input id="q-reply" name="replyTo" type="email" autocomplete="email" spellcheck="false">
       </div>
 
-      <p class="hint" style="margin:0 0 4px">Plans&nbsp;: à joindre quand vous répondrez.</p>
+      <p class="hint" style="margin:0 0 4px">Aucun fichier à joindre : le numéro de l'appel d'offres public, ou deux lignes, suffisent.</p>
 
       <div class="actions">
         <button type="submit" class="send">Envoyer la demande →</button>
@@ -528,7 +538,8 @@ h2{font:700 20px/1.3 var(--sans,system-ui);margin:34px 0 12px;color:#111827}
     </form>
 
   <p class="foot">
-    <strong>Modes de paiement</strong> — virement Interac aujourd'hui · USDC (Solana) sur demande.
+    <strong>Modes de paiement</strong> — virement Interac aujourd'hui · USDC (Solana) : paiement vérifiable, sans compte,
+    <a href="pay.html">voir Paiement</a>.
     Chaque facture indique la TPS 5&nbsp;% et la TVQ 9,975&nbsp;%.<br>
     <a href="https://services.olcontrol.com/">Site complet et prix</a> ·
     <a href="https://services.olcontrol.com/sample-estimate.pdf">Échantillon de document (PDF)</a> ·
@@ -559,6 +570,7 @@ h2{font:700 20px/1.3 var(--sans,system-ui);margin:34px 0 12px;color:#111827}
   if (!form) return;
   var serviceEl = document.getElementById('q-service');
   var detailEl = document.getElementById('q-detail');
+  var tenderEl = document.getElementById('q-tender');
   var nameEl = document.getElementById('q-name');
   var replyEl = document.getElementById('q-reply');
   var errEl = document.getElementById('q-err');
@@ -611,6 +623,7 @@ h2{font:700 20px/1.3 var(--sans,system-ui);margin:34px 0 12px;color:#111827}
       'Le mandat :',
       detail,
       '',
+      tenderEl && clean(tenderEl.value) ? 'Appel d\'offres public : ' + clean(tenderEl.value).slice(0, 80) : '',
       nameEl.value.trim() ? 'Nom : ' + clean(nameEl.value).slice(0, 80) : '',
       reply ? 'Courriel de réponse : ' + reply : '',
       '--- fin de la demande ---',
@@ -634,8 +647,8 @@ h2{font:700 20px/1.3 var(--sans,system-ui);margin:34px 0 12px;color:#111827}
   }
 
   serviceEl.addEventListener('change', function () { errEl.textContent = ''; afterEl.textContent = ''; refresh(); });
-  [detailEl, replyEl, nameEl].forEach(function (el) {
-    el.addEventListener('input', function () { errEl.textContent = ''; refresh(); });
+  [detailEl, tenderEl, replyEl, nameEl].forEach(function (el) {
+    if (el) el.addEventListener('input', function () { errEl.textContent = ''; refresh(); });
   });
 
   // Relais sans compte : un POST texte simple (pas d'en-tête personnalisé, donc pas de pré-vérification

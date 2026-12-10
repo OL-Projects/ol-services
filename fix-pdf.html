@@ -1,199 +1,28 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr-CA">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
-<title>Réparer le titre et la langue d'un PDF — gratuit, dans le navigateur · OL Services</title>
-<meta name="description" content="Outil gratuit : écrit le titre du document, la langue et l'affichage du titre dans un PDF, sans que le fichier quitte votre ordinateur. Mesuré sur les 60 PDF d'appels d'offres fédéraux ouverts le 2026-11-30 : 43 sans titre, 24 sans langue ; 52 fichiers améliorés, 0 structure perdue.">
-<link rel="icon" href="ol-mark.svg" type="image/svg+xml">
-<link rel="canonical" href="https://services.olcontrol.com/fix-pdf.html">
-<link rel="alternate" hreflang="fr-CA" href="https://services.olcontrol.com/fix-pdf.html">
-<link rel="alternate" hreflang="en-CA" href="https://services.olcontrol.com/en/fix-pdf.html">
-<link rel="alternate" hreflang="x-default" href="https://services.olcontrol.com/fix-pdf.html">
-<link rel="stylesheet" href="site.css">
+<title>Page déplacée — OL Services</title>
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://olcontrol.com/services/fix-pdf.html">
+<meta http-equiv="refresh" content="0; url=https://olcontrol.com/services/fix-pdf.html">
+<meta property="og:url" content="https://olcontrol.com/services/fix-pdf.html">
+<script>location.replace("https://olcontrol.com/services/fix-pdf.html" + location.hash);</script>
+<style>
+  body { font: 16px/1.55 -apple-system, "Helvetica Neue", Arial, sans-serif; color: #10161a;
+         background: #f4f1e9; margin: 0; display: grid; place-items: center; min-height: 100vh; }
+  main { max-width: 46ch; padding: 32px; }
+  p { color: #586470; }
+  a { color: #b34422; text-decoration: none; border-bottom: 1px solid currentColor; }
+</style>
 </head>
 <body>
-<a class="skip" href="#top">Aller au contenu</a>
-
-<header class="masthead">
-  <div class="wrap mast">
-    <a class="brand" href="./">
-      <svg viewBox="0 0 120 120" aria-hidden="true">
-        <rect width="120" height="120" rx="18" fill="#183A5C"/>
-        <g fill="none" stroke="#fff" stroke-width="8.5" stroke-linecap="square" stroke-linejoin="miter">
-          <circle cx="44" cy="60" r="22"/><path d="M86.5 38 V82 H98"/>
-        </g>
-      </svg>
-      <span class="lock"><b>OL Services</b>
-        <span class="div">une division de OL&nbsp;/ a division of OL</span>
-        <span class="city">Montréal</span></span>
-    </a>
-    <div class="lang" aria-label="Langue">
-      <a href="fix-pdf.html" hreflang="fr-CA" aria-current="true">FR</a>
-      <a href="en/fix-pdf.html" hreflang="en-CA" lang="en-CA">EN</a>
-    </div>
-  </div>
-  <nav class="wrap xnav" aria-label="Sections">
-    <a href="index.html#prices">Prix</a>
-    <a href="a11y-screen.html">Contrôle PDF</a>
-    <a class="now" href="fix-pdf.html">Réparer un PDF</a>
-    <a class="out" href="index.html#start">Obtenir un prix&nbsp;→</a>
-  </nav>
-</header>
-
-<main id="top" class="wrap">
-  <section class="hero" style="grid-template-columns:1fr;padding-bottom:10px">
-    <div class="hero-copy">
-      <p class="kicker">Outil gratuit · aucun envoi de fichier · mesuré le 2026-11-30</p>
-      <h1 style="max-width:30ch">Réparer le titre et la langue d'un PDF, dans votre navigateur.</h1>
-      <p class="lede">Sur les <strong>60 PDF</strong> joints aux avis d'appels d'offres fédéraux
-        <strong>ouverts le 2026-11-30</strong>, <strong>43 n'avaient aucun titre de document</strong> et
-        <strong>24 aucune langue déclarée</strong>. Ce sont les deux champs qu'un lecteur d'écran annonce en
-        premier, et les deux qu'un correcteur automatique signale le plus souvent. Cet outil les écrit —
-        titre, langue, affichage du titre dans la barre de la fenêtre — <strong>sans que le fichier
-        quitte votre ordinateur</strong> : tout se passe dans la page, en JavaScript.</p>
-    </div>
-  </section>
-
-  <section class="wrap" style="padding-bottom:8px">
-    <div class="grid3" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:18px 0">
-      <div><b style="font-size:1.6rem">60</b><br><small>fichiers fédéraux réels testés par l'outil</small></div>
-      <div><b style="font-size:1.6rem">52</b><br><small>fichiers dont au moins un défaut a disparu</small></div>
-      <div><b style="font-size:1.6rem">0</b><br><small>arbre de structure ou couche de texte perdu</small></div>
-      <div><b style="font-size:1.6rem">2</b><br><small>fichiers refusés (protégés par mot de passe)</small></div>
-    </div>
-    <p><small>Mesure refaite avec le même contrôle que <a href="a11y-screen.html">la page de contrôle</a> :
-      sur les 58 fichiers traitables, <code>no_title</code> passe de 43 à 0 et <code>no_lang</code> de 24 à 0.
-      Les défauts qui restent — structure non balisée, texte de remplacement absent, ordre de lecture — ne
-      sont pas réparables par un outil de métadonnées, et l'outil ne prétend pas le contraire.</small></p>
-  </section>
-
-  <section class="wrap" style="padding:10px 0 26px">
-    <h2 style="margin-top:6px">Le fichier</h2>
-    <form id="fixform" novalidate>
-      <p>
-        <label for="file"><b>Choisir un PDF</b></label><br>
-        <input id="file" name="file" type="file" accept="application/pdf,.pdf" required>
-      </p>
-      <p>
-        <label for="title"><b>Titre du document</b> <small>(ce qu'un lecteur d'écran annonce à l'ouverture)</small></label><br>
-        <input id="title" name="title" type="text" maxlength="300" style="width:100%;max-width:52ch" autocomplete="off">
-      </p>
-      <p>
-        <label for="lang"><b>Langue du document</b></label><br>
-        <select id="lang" name="lang">
-          <option value="fr-CA" selected>Français (Canada) — fr-CA</option>
-          <option value="fr-FR">Français (France) — fr-FR</option>
-          <option value="en-CA">Anglais (Canada) — en-CA</option>
-          <option value="en-US">Anglais (États-Unis) — en-US</option>
-          <option value="es">Espagnol — es</option>
-        </select>
-      </p>
-      <p>
-        <button type="submit" id="go">Réparer et télécharger</button>
-      </p>
-      <p id="status" role="status" aria-live="polite"><small>Rien n'est téléversé : le fichier est lu en mémoire par cette page et le résultat est enregistré par votre navigateur.</small></p>
-    </form>
-  </section>
-
-  <section class="wrap" style="padding-bottom:26px">
-    <h2>Ce que l'outil fait, et ce qu'il ne fait pas</h2>
-    <p><b>Il fait</b> trois choses, exactement : il écrit <code>/Title</code> dans les métadonnées du
-      document, il écrit la langue (<code>/Lang</code>) dans le catalogue, et il active
-      <code>/DisplayDocTitle</code> pour que la barre de la fenêtre affiche le titre plutôt que le nom du
-      fichier. Il inscrit aussi « OL metadata fixer » comme producteur et met à jour la date de
-      modification, pour que le fichier ne devienne pas anonyme après l'édition.</p>
-    <p><b>Il ne fait pas</b> — et aucun outil de ce genre ne fait — le balisage de la structure, l'ordre de
-      lecture, les en-têtes de tableau ni le texte de remplacement des images. Ces défauts se corrigent dans
-      le logiciel qui a produit le document, par une personne qui voit la mise en page. Un contrôle machine
-      n'est pas une attestation de conformité : ni cette page ni celle du contrôle ne prétendent à PDF/UA
-      ou à WCAG 2.2.</p>
-    <p><b>Fichiers protégés.</b> Deux des 60 PDF mesurés sont chiffrés avec des permissions restreintes. Les
-      bibliothèques écrivent alors dans un fichier sans jamais enregistrer les changements — et le titre
-      existant ressort vide. L'outil refuse donc ces fichiers avec un message explicite plutôt que de
-      rendre un fichier dégradé. La correction passe par le document source.</p>
-  </section>
-
-  <section class="wrap" style="padding-bottom:40px">
-    <h2>Plusieurs fichiers, ou un lot avec un rapport avant/après</h2>
-    <p>Pour un seul document, cette page suffit et restera gratuite. Pour un lot — par exemple les pièces
-      jointes d'un appel d'offres, avec la liste des fichiers corrigés, ce qui reste à revoir et pourquoi —
-      écrivez à <a href="mailto:support@olcontrol.com">support@olcontrol.com</a> en indiquant le nombre de
-      fichiers. Vous recevez un devis avant tout travail, et le rapport nomme chaque fichier avec son
-      état avant et après.</p>
-    <p><a href="a11y-screen.html">Voir la mesure publique : 58 des 60 PDF d'appels d'offres fédéraux
-      échouent à au moins un contrôle machine d'accessibilité →</a></p>
-  </section>
+<main>
+  <p><strong>OL.</strong></p>
+  <h1 style="font-size:22px;letter-spacing:-.02em;margin:0 0 10px">Cette page vit maintenant sur olcontrol.com</h1>
+  <p>Les services OL font partie d'une seule surface : <strong>olcontrol.com</strong>. Vous êtes redirigé vers la page équivalente de la division Services.</p>
+  <p><a href="https://olcontrol.com/services/fix-pdf.html">Continuer vers https://olcontrol.com/services/fix-pdf.html →</a></p>
 </main>
-
-<footer class="site">
-  <div class="wrap">
-    <p class="legal"><b>OL — Optimization and Logistics</b> · Montréal, Québec · <b>NEQ</b> 2270669312 ·
-       <b>TPS</b> 81902 9992 RT0001 · <b>TVQ</b> 4024451921 TQ0002<br>
-       Outil fourni tel quel, sans garantie ; il ne constitue pas un avis juridique ni une attestation de
-       conformité. Bibliothèque <code>pdf-lib</code> (MIT), servie depuis ce site.</p>
-    <nav aria-label="Pied de page">
-      <a href="./">Accueil</a><a href="a11y-screen.html">Contrôle PDF</a><a href="pay.html">Paiement</a>
-      <a href="privacy.html">Confidentialité</a><a href="en/fix-pdf.html" hreflang="en-CA" lang="en-CA">English</a>
-    </nav>
-    <p class="copy">© 2026 OL — Optimization and Logistics.</p>
-  </div>
-</footer>
-
-<script src="assets/pdf-lib.min.js" defer></script>
-<script src="assets/pdfmeta.js" defer></script>
-<script defer>
-(function () {
-  var form = document.getElementById("fixform");
-  var input = document.getElementById("file");
-  var titleEl = document.getElementById("title");
-  var langEl = document.getElementById("lang");
-  var statusEl = document.getElementById("status");
-  var go = document.getElementById("go");
-  var touched = false;
-
-  titleEl.addEventListener("input", function () { touched = true; });
-  input.addEventListener("change", function () {
-    var f = input.files && input.files[0];
-    if (f && !touched) titleEl.value = window.olTitleFromName ? window.olTitleFromName(f.name) : "";
-  });
-
-  function say(html) { statusEl.innerHTML = html; }
-
-  form.addEventListener("submit", async function (e) {
-    e.preventDefault();
-    var f = input.files && input.files[0];
-    if (!f) { say("<small>Sélectionnez d'abord un fichier PDF.</small>"); return; }
-    if (!window.PDFLib || !window.olFixPdfMeta) { say("<small>La bibliothèque n'a pas chargé. Rechargez la page.</small>"); return; }
-    go.disabled = true;
-    say("<small>Traitement en cours…</small>");
-    try {
-      var buf = new Uint8Array(await f.arrayBuffer());
-      var res = await window.olFixPdfMeta(window.PDFLib, buf, {
-        title: titleEl.value, language: langEl.value, displayDocTitle: true
-      });
-      var blob = new Blob([res.bytes], { type: "application/pdf" });
-      var url = URL.createObjectURL(blob);
-      var base = f.name.replace(/\.pdf$/i, "");
-      var a = document.createElement("a");
-      a.href = url; a.download = base + "-meta.pdf";
-      document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(function () { URL.revokeObjectURL(url); }, 30000);
-      say("<small><b>Fait.</b> Champs écrits : " + res.applied.join(", ") +
-          ". Le fichier téléchargé s'appelle <code>" + base + "-meta.pdf</code>. " +
-          "Les défauts de structure, d'ordre de lecture et de texte de remplacement ne sont pas touchés.</small>");
-    } catch (err) {
-      if (err && err.code === "PROTECTED") {
-        say("<small><b>Fichier protégé.</b> Ce PDF est chiffré : les changements ne peuvent pas être enregistrés sans le dégrader. Corrigez-le dans le document source.</small>");
-      } else {
-        say("<small><b>Ce fichier n'a pas pu être lu.</b> Il est peut-être corrompu ou dans un format que la bibliothèque ne prend pas en charge. Aucun fichier n'a été produit.</small>");
-      }
-    } finally {
-      go.disabled = false;
-    }
-  });
-})();
-</script>
 </body>
 </html>

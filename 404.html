@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page déplacée — OL Services</title>
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://olcontrol.com/services/">
+<meta http-equiv="refresh" content="0; url=https://olcontrol.com/services/">
+<meta property="og:url" content="https://olcontrol.com/services/">
+<script>
+/* Path-preserving forward. Static hosting cannot answer with a 301, so this file is the last
+   net: every legacy URL that is not covered by a per-URL stub lands here instead of on the
+   host's blank 404. Map prefixes to their division, then fall back to the root. */
+(function () {
+  'use strict';
+  try {
+    var p = location.pathname;
+    var map = [
+      [/^\/en\//, 'https://olcontrol.com/en/'],
+      [/^\/fr\//, 'https://olcontrol.com/'],
+      [/^\/(services|leads|data|partners|writing|rfi-[0-9]+)/, 'https://olcontrol.com/']
+    ];
+    var dest = 'https://olcontrol.com/';
+    for (var i = 0; i < map.length; i++) {
+      if (map[i][0].test(p)) { dest = map[i][1]; break; }
+    }
+    location.replace(dest + location.search + location.hash);
+  } catch (e) { /* never throw: the meta refresh above is the fallback */ }
+}());
+</script>
+<style>
+  body { font: 16px/1.55 -apple-system, "Helvetica Neue", Arial, sans-serif; color: #10161a;
+         background: #f4f1e9; margin: 0; display: grid; place-items: center; min-height: 100vh; }
+  main { max-width: 46ch; padding: 32px; }
+  p { color: #586470; }
+  a { color: #b34422; text-decoration: none; border-bottom: 1px solid currentColor; }
+  ul { padding-left: 18px; }
+  li { margin: 4px 0; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #10161a; color: #f4f1e9; }
+    p { color: #a7b3bf; }
+    a { color: #e8855f; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <p><strong>OL.</strong></p>
+  <h1 style="font-size:22px;letter-spacing:-.02em;margin:0 0 10px">Cette adresse n'existe plus ici</h1>
+  <p>Les services OL tiennent sur une seule surface : <strong>olcontrol.com</strong>. Vous êtes redirigé vers la page correspondante.</p>
+  <ul>
+    <li><a href="https://olcontrol.com/services/">Services et prises de quantités</a></li>
+    <li><a href="https://olcontrol.com/leads/">Leads et données</a></li>
+    <li><a href="https://olcontrol.com/">Page d'accueil</a></li>
+  </ul>
+  <p><a href="https://olcontrol.com/">Continuer vers olcontrol.com →</a></p>
+</main>
+</body>
+</html>

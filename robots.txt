@@ -1,7 +1,9 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://services.olcontrol.com/sitemap.xml
+# Every URL on this host is a redirect stub for https://olcontrol.com.
+# No sitemap is advertised here: a sitemap may only list URLs on its own host, and this
+# host has no canonical URLs of its own. The canonical index lives at
+# https://olcontrol.com/sitemap.xml
 
-# AI-readable summary of this site
-# llms.txt: https://services.olcontrol.com/llms.txt
+# AI-readable summary: https://olcontrol.com/llms.txt

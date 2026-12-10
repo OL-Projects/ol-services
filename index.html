@@ -153,8 +153,17 @@
         <!-- Buy path, added 2026-12-05: the page listed prices but a stranger had no way to PAY.
              Card goes to the live Stripe link (customer-chooses amount, so it survives price changes);
              USDC is described on pay.html. -->
-        <a class="btn primary" href="https://buy.stripe.com/bJeeVf3QJ24Vdws4Q00Fi00">Payer maintenant — carte</a>
+        <!-- 2026-12-10: the bare link opened a BLANK amount field (default session total CA$71.50, a price
+             published nowhere). Each anchor below pins the published price into the live checkout with
+             ?prefilled_amount=<cents> — measured: the session total then equals the cents exactly. -->
+        <a class="btn primary" href="https://buy.stripe.com/bJeeVf3QJ24Vdws4Q00Fi00?prefilled_amount=7499">Payer 74,99 $ — carte</a>
       </div>
+      <p class="payline" style="margin-top:14px;display:flex;gap:18px;flex-wrap:wrap;font-size:13.5px">
+        <strong>Autres prix, payables en ligne :</strong>
+        <a href="https://buy.stripe.com/bJeeVf3QJ24Vdws4Q00Fi00?prefilled_amount=2500">25 $ — micro-prise</a>
+        <a href="https://buy.stripe.com/bJeeVf3QJ24Vdws4Q00Fi00?prefilled_amount=29000">290 $ — audit technique</a>
+        <a href="https://buy.stripe.com/bJeeVf3QJ24Vdws4Q00Fi00?prefilled_amount=4900">49 $ — automatisation simple</a>
+      </p>
       <ul class="trust">
         <li>Prix fixe, annoncé d'abord</li>
         <li>Une révision incluse</li>

@@ -3,10 +3,17 @@
 
 1. STATIC — every row of tools/legacy-301-map.json has a file on disk whose canonical, meta refresh and
    location.replace all name the row's target, with noindex and no relative forward.
-2. LIVE — every target answers HTTP 200 on the wire (a map that points at 404s is worse than no map).
+2. LIVE TARGET — every target answers HTTP 200 on the wire (a map that points at 404s is worse than no map).
+3. LIVE LEGACY — the legacy URL itself answers 200 *on this host* and serves the stub that names its
+   target. Measured 2026-12-11: 16 of 44 rows passed (1) and (2) while the live host still answered 404
+   or served old content, because the map had never been pushed. A gate that never looks at the host it
+   is describing is not a gate.
+4. SWEEP — no HTML file in the published root lacks a map row (an unmapped file is a URL the host still
+   answers that no map can describe). 404.html is the error document and is expected.
 
   python3 tools/verify-legacy-map.py            # human table + writes tools/legacy-301-map.verified.json
   python3 tools/verify-legacy-map.py --quiet    # exit code only
+  python3 tools/verify-legacy-map.py --no-live  # static checks + sweep only
 """
 from __future__ import annotations
 
@@ -21,6 +28,8 @@ import urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MAP = os.path.join(ROOT, "tools", "legacy-301-map.json")
 OUT = os.path.join(ROOT, "tools", "legacy-301-map.verified.json")
+LEGACY_HOST = "https://services.olcontrol.com"
+ALLOWED_UNMAPPED = {"404.html"}  # the error document, not a routable page
 
 CANON = re.compile(r'<link rel="canonical" href="([^"]+)"')
 REFRESH = re.compile(r'<meta http-equiv="refresh" content="0; url=([^"]+)"')
@@ -49,12 +58,34 @@ def probe(url: str) -> int | str:
         return f"{type(e).__name__}"
 
 
+def probe_body(url: str) -> tuple[int | str, str]:
+    """Status plus up to 8 KB of body — the stub itself is the evidence, not the code alone."""
+    req = urllib.request.Request(url, headers={"User-Agent": "ol-legacy-map/1.0",
+                                               "Cache-Control": "no-cache"})
+    try:
+        with OP.open(req, timeout=25) as r:
+            return r.status, r.read(8192).decode("utf-8", "replace")
+    except urllib.error.HTTPError as e:
+        return e.code, ""
+    except Exception as e:
+        return f"{type(e).__name__}", ""
+
+
 def file_for(legacy: str) -> str:
     if legacy in ("/", ""):
         return "index.html"
     if legacy.endswith("/"):
         return legacy.strip("/") + "/index.html"
     return legacy.lstrip("/")
+
+
+def legacy_of(rel: str) -> str:
+    """Inverse of file_for — a published file's URL path."""
+    if rel == "index.html":
+        return "/"
+    if rel.endswith("/index.html"):
+        return "/" + rel[: -len("index.html")]
+    return "/" + rel
 
 
 def main() -> int:
@@ -89,12 +120,22 @@ def main() -> int:
         live = None if a.no_live else probe(target)
         if live is not None and live != 200:
             problems.append("target http=%s" % live)
+        legacy_http, legacy_stub = None, None
+        if not a.no_live:
+            legacy_http, body = probe_body(LEGACY_HOST + legacy)
+            legacy_stub = target in body and "noindex" in body
+            if legacy_http != 200:
+                problems.append("legacy host http=%s" % legacy_http)
+            elif not legacy_stub:
+                problems.append("legacy host did not serve the stub naming %s" % target)
         rows.append({"legacy_path": legacy, "file": rel, "target": target,
-                     "target_http": live, "ok": not problems, "problems": problems})
+                     "target_http": live, "legacy_http": legacy_http,
+                     "legacy_stub": legacy_stub, "ok": not problems, "problems": problems})
         if problems:
             fails.append(rows[-1])
         if not a.quiet:
-            print(f"{'ok ' if not problems else 'FAIL'} {legacy:<42} -> {live} {target}"
+            print(f"{'ok ' if not problems else 'FAIL'} {legacy:<42} legacy={legacy_http} "
+                  f"target={live} {target}"
                   + ("" if not problems else "  " + "; ".join(problems)))
 
     for rel in doc.get("remove", []):
@@ -103,8 +144,30 @@ def main() -> int:
             if not a.quiet:
                 print(f"FAIL {rel} still present")
 
+    # SWEEP — every routable HTML file in the published root must be described by the map.
+    known = {r["legacy"] for r in doc["rows"]} | {e["legacy"] for e in doc.get("exclude", [])}
+    unmapped = []
+    for dirpath, dirnames, filenames in os.walk(ROOT):
+        dirnames[:] = [d for d in dirnames if d not in (".git", "tools", "assets", "js")]
+        for name in filenames:
+            if not name.endswith(".html"):
+                continue
+            rel = os.path.relpath(os.path.join(dirpath, name), ROOT).replace(os.sep, "/")
+            if rel in ALLOWED_UNMAPPED:
+                continue
+            if legacy_of(rel) not in known:
+                unmapped.append(rel)
+    for rel in sorted(unmapped):
+        fails.append({"file": rel, "problems": ["unmapped: no row in legacy-301-map.json, "
+                                                "but the published root serves it"]})
+        if not a.quiet:
+            print(f"FAIL {rel} serves a URL the map does not describe")
+
     summary = {"rows": len(rows), "failures": len(fails),
                "targets_200": sum(1 for r in rows if r["target_http"] == 200),
+               "legacy_200": sum(1 for r in rows if r["legacy_http"] == 200),
+               "legacy_stub_ok": sum(1 for r in rows if r["legacy_stub"]),
+               "unmapped_files": len(unmapped),
                "live_probed": not a.no_live}
     with open(OUT, "w", encoding="utf-8") as fh:
         json.dump({"summary": summary, "rows": rows, "failures": fails}, fh, indent=1)

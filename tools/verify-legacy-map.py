@@ -88,11 +88,60 @@ def legacy_of(rel: str) -> str:
     return "/" + rel
 
 
+def live_posture(body: str, target: str) -> list[str]:
+    """What the LIVE bytes actually declare, parsed — not just "the target string appears somewhere".
+
+    site-0144c (2026-12-11): the old live check was `target in body and "noindex" in body`. A stub can
+    satisfy that and still tell every crawler the opposite: meta-refresh to the apex (target present),
+    noindex present, and `<link rel="canonical" href="https://services.olcontrol.com/…">` naming ITSELF.
+    That is precisely the defect the gate exists to prevent, and a substring test cannot see it. So the
+    live body is parsed: canonical must equal the target, refresh must equal the target, robots must
+    carry noindex. Unparseable means unproven, and unproven is a failure.
+    """
+    problems = []
+    c = CANON.search(body)
+    rf = REFRESH.search(body)
+    rb = ROBOTS.search(body)
+    if not c or c.group(1) != target:
+        problems.append("live canonical %s != %s" % (c.group(1) if c else None, target))
+    if not rf or rf.group(1) != target:
+        problems.append("live refresh %s != %s" % (rf.group(1) if rf else None, target))
+    if not rb or "noindex" not in rb.group(1):
+        problems.append("live robots %s lacks noindex" % (rb.group(1) if rb else None))
+    return problems
+
+
+def selftest() -> int:
+    """Negative tests for the rule above: each bad body must be REFUSED, the good one accepted."""
+    T = "https://olcontrol.com/en/services/example.html"
+    good = (f'<link rel="canonical" href="{T}"><meta http-equiv="refresh" content="0; url={T}">'
+            '<meta name="robots" content="noindex,follow">')
+    self_canon = ('<link rel="canonical" href="https://services.olcontrol.com/example/">'
+                  f'<meta http-equiv="refresh" content="0; url={T}">'
+                  '<meta name="robots" content="noindex,follow">')
+    no_noindex = f'<link rel="canonical" href="{T}"><meta http-equiv="refresh" content="0; url={T}">'
+    no_refresh = f'<link rel="canonical" href="{T}"><meta name="robots" content="noindex,follow">'
+    cases = [("good stub", good, 0), ("self-canonical with apex refresh (the old substring test PASSED this)",
+                                      self_canon, 1), ("no noindex", no_noindex, 1),
+             ("no meta refresh", no_refresh, 1)]
+    bad = 0
+    for name, body, want in cases:
+        got = 1 if live_posture(body, T) else 0
+        ok = got == want
+        bad += not ok
+        print(("ok   " if ok else "FAIL ") + name + ("" if ok else f"  want={want} got={got}"))
+    print(json.dumps({"selftest_cases": len(cases), "failures": bad}))
+    return 0 if bad == 0 else 1
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--quiet", action="store_true")
     ap.add_argument("--no-live", action="store_true")
+    ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args()
+    if a.selftest:
+        return selftest()
     doc = json.load(open(MAP, encoding="utf-8"))
 
     rows, fails = [], []
@@ -123,11 +172,13 @@ def main() -> int:
         legacy_http, legacy_stub = None, None
         if not a.no_live:
             legacy_http, body = probe_body(LEGACY_HOST + legacy)
-            legacy_stub = target in body and "noindex" in body
+            posture = live_posture(body, target) if legacy_http == 200 else []
+            legacy_stub = legacy_http == 200 and not posture
             if legacy_http != 200:
                 problems.append("legacy host http=%s" % legacy_http)
             elif not legacy_stub:
                 problems.append("legacy host did not serve the stub naming %s" % target)
+                problems.extend(posture)
         rows.append({"legacy_path": legacy, "file": rel, "target": target,
                      "target_http": live, "legacy_http": legacy_http,
                      "legacy_stub": legacy_stub, "ok": not problems, "problems": problems})

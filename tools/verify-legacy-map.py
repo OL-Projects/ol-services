@@ -138,6 +138,24 @@ def main() -> int:
                   f"target={live} {target}"
                   + ("" if not problems else "  " + "; ".join(problems)))
 
+    # EXCLUDE CONTRACT — an exclusion is a promise, and the promise has a trigger.
+    # site-0144 (2026-12-11): the manifest excluded /rfi-100032851/ with the reason "no counterpart on
+    # olcontrol.com yet ... move only when a true duplicate exists". The duplicate shipped — /en/services/
+    # rfi-100032851.html answers 200 — and nobody noticed for a day, because a reason written in prose is
+    # never re-read while a URL keeps working. An excluded URL now declares WHERE its duplicate would
+    # appear; the gate probes those URLs and fails the moment one answers. Being live is not the same as
+    # being right: a page whose copy exists on the apex keeps splitting its own authority.
+    for entry in doc.get("exclude", []):
+        checks = entry.get("duplicate_check") or []
+        for url in checks:
+            code = None if a.no_live else probe(url)
+            if code is not None and code == 200:
+                fails.append({"exclude": entry["legacy"], "problems": [
+                    f"duplicate now exists: {url} answers 200 — the exclusion's own trigger fired, "
+                    f"so this URL belongs in rows, not in exclude"]})
+                if not a.quiet:
+                    print(f"FAIL {entry['legacy']} excluded, but {url} answers 200")
+
     for rel in doc.get("remove", []):
         if os.path.exists(os.path.join(ROOT, rel)):
             fails.append({"file": rel, "problems": ["should have been removed from the published root"]})

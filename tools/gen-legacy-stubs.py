@@ -79,8 +79,11 @@ def file_for(legacy: str) -> str:
     return legacy.lstrip("/")
 
 
-def render(legacy: str, target: str) -> str:
-    lang = "en-CA" if legacy.startswith("/en/") else "fr-CA"
+def render(legacy: str, target: str, lang: str | None = None) -> str:
+    # A row may name its own language. site-0144 (2026-12-11): /rfi-100032851/ lived at the root but its
+    # content and its destination are English; the path-prefix rule alone would hand an English reader a
+    # French "Page déplacée" on the hop. Path prefix stays the default; the row wins when it knows better.
+    lang = lang or ("en-CA" if legacy.startswith("/en/") else "fr-CA")
     words = EN if lang == "en-CA" else FR
     return TEMPLATE.format(lang=lang, target=target, **words)
 
@@ -96,6 +99,10 @@ def main() -> int:
     seen, changed, stale = set(), [], []
     for r in rows:
         legacy, target = r["legacy"], r["target"]
+        lang = r.get("lang")
+        if lang not in (None, "en-CA", "fr-CA"):
+            print(f"BAD LANG {legacy} -> {lang}", file=sys.stderr)
+            return 2
         if legacy in seen:
             print(f"DUPLICATE ROW {legacy}", file=sys.stderr)
             return 2
@@ -107,7 +114,7 @@ def main() -> int:
             print(f"BAD TARGET {legacy} -> {target}", file=sys.stderr)
             return 2
         path = os.path.join(ROOT, file_for(legacy))
-        want = render(legacy, target)
+        want = render(legacy, target, lang)
         have = open(path, encoding="utf-8").read() if os.path.exists(path) else None
         if have == want:
             continue

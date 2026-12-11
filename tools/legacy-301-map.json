@@ -1,67 +1,204 @@
 {
-  "_comment": "site-0099. One row per URL the deprecated host services.olcontrol.com still answers. Target = the live counterpart on olcontrol.com. Verified by tools/verify-legacy-map.py, which writes the HTTP codes it measured into legacy-301-map.verified.json. Never edit target_status here by hand.",
-  "schema": 1,
-  "host": "services.olcontrol.com",
-  "rows": [
-    {"legacy": "/", "target": "https://olcontrol.com/services/"},
-    {"legacy": "/services/", "target": "https://olcontrol.com/services/"},
-    {"legacy": "/en/", "target": "https://olcontrol.com/en/services/"},
-    {"legacy": "/en/services/", "target": "https://olcontrol.com/en/services/"},
-    {"legacy": "/fr/", "target": "https://olcontrol.com/services/"},
-
-    {"legacy": "/agent.html", "target": "https://olcontrol.com/services/agent.html"},
-    {"legacy": "/estimate.html", "target": "https://olcontrol.com/services/estimate.html"},
-    {"legacy": "/fix-pdf.html", "target": "https://olcontrol.com/services/fix-pdf.html"},
-    {"legacy": "/intel.html", "target": "https://olcontrol.com/services/intel.html"},
-    {"legacy": "/ops-audit.html", "target": "https://olcontrol.com/services/ops-audit.html"},
-    {"legacy": "/pay.html", "target": "https://olcontrol.com/services/pay.html"},
-    {"legacy": "/prix-marche.html", "target": "https://olcontrol.com/services/prix-marche.html"},
-    {"legacy": "/tender-watch.html", "target": "https://olcontrol.com/services/tender-watch.html"},
-    {"legacy": "/carnet.html", "target": "https://olcontrol.com/services/carnet.html"},
-    {"legacy": "/dentaire.html", "target": "https://olcontrol.com/services/dentaire.html"},
-    {"legacy": "/a11y-remediate.html", "target": "https://olcontrol.com/services/a11y-remediate.html"},
-    {"legacy": "/a11y-screen.html", "target": "https://olcontrol.com/services/a11y-screen.html"},
-    {"legacy": "/loi96-site-web.html", "target": "https://olcontrol.com/services/loi96-site-web.html"},
-
-    {"legacy": "/en/agent.html", "target": "https://olcontrol.com/en/services/agent.html"},
-    {"legacy": "/en/estimate.html", "target": "https://olcontrol.com/en/services/estimate.html"},
-    {"legacy": "/en/fix-pdf.html", "target": "https://olcontrol.com/en/services/fix-pdf.html"},
-    {"legacy": "/en/intel.html", "target": "https://olcontrol.com/en/services/intel.html"},
-    {"legacy": "/en/ops-audit.html", "target": "https://olcontrol.com/en/services/ops-audit.html"},
-    {"legacy": "/en/pay.html", "target": "https://olcontrol.com/en/services/pay.html"},
-    {"legacy": "/en/market-prices.html", "target": "https://olcontrol.com/en/services/market-prices.html"},
-    {"legacy": "/en/tender-watch.html", "target": "https://olcontrol.com/en/services/tender-watch.html"},
-    {"legacy": "/en/carnet.html", "target": "https://olcontrol.com/en/services/carnet.html"},
-    {"legacy": "/en/dental.html", "target": "https://olcontrol.com/en/services/dental.html"},
-    {"legacy": "/en/a11y-remediate.html", "target": "https://olcontrol.com/en/services/a11y-remediate.html"},
-    {"legacy": "/en/a11y-screen.html", "target": "https://olcontrol.com/en/services/a11y-screen.html"},
-    {"legacy": "/en/loi96-website.html", "target": "https://olcontrol.com/en/services/loi96-website.html"},
-
-    {"legacy": "/fr/estimate.html", "target": "https://olcontrol.com/services/estimate.html"},
-    {"legacy": "/fr/ops-audit.html", "target": "https://olcontrol.com/services/ops-audit.html"},
-    {"legacy": "/fr/pay.html", "target": "https://olcontrol.com/services/pay.html"},
-    {"legacy": "/fr/privacy.html", "target": "https://olcontrol.com/privacy.html"},
-
-    {"legacy": "/privacy.html", "target": "https://olcontrol.com/privacy.html"},
-    {"legacy": "/en/privacy.html", "target": "https://olcontrol.com/en/privacy.html"},
-    {"legacy": "/contact.html", "target": "https://olcontrol.com/contact.html"},
-    {"legacy": "/nouveau-client.html", "target": "https://olcontrol.com/contact.html"},
-    {"legacy": "/start.html", "target": "https://olcontrol.com/start.html"},
-    {"legacy": "/lp.html", "target": "https://olcontrol.com/start.html"},
-    {"legacy": "/status.html", "target": "https://olcontrol.com/status.html"},
-    {"legacy": "/download.html", "target": "https://olcontrol.com/download.html"},
-    {"legacy": "/partners/", "target": "https://olcontrol.com/partners/"}
-  ],
-  "exclude": [
-    {"legacy": "/rfi-100032851/",
-     "why": "Live public-record content (ESDC RFI 100032851 response) with no counterpart on olcontrol.com yet. A redirect would delete a filed submission's URL. Leave it live on the legacy host; move only when a true duplicate exists on olcontrol.com."},
-    {"legacy": "/writing/agent-heartbeat-idempotency/",
-     "why": "Live unique article, no duplicate on olcontrol.com/guides/ (404 as of 2026-12-10). Same rule: redirect only once the destination exists."}
-  ],
-  "remove": [
-    "og-source.html",
-    "og-en-source.html",
-    "sitemap.xml"
-  ],
-  "remove_why": "og-source*.html are OG-image render templates (noindex, unpublished by design) that leaked into the published root; a sitemap on this host can only list another host's URLs, which is invalid, so the host carries none."
+ "_comment": "site-0099. One row per URL the deprecated host services.olcontrol.com still answers. Target = the live counterpart on olcontrol.com. Verified by tools/verify-legacy-map.py, which writes the HTTP codes it measured into legacy-301-map.verified.json. Never edit target_status here by hand. site-0144 (2026-12-11): /rfi-100032851/ left exclude and became a row — its exclusion said 'move only when a true duplicate exists on olcontrol.com', and the duplicate now answers 200 at /en/services/rfi-100032851.html (legacy text overlap 1.00, apex copy a superset). Exclusions now carry duplicate_check so that trigger is measured by the verifier instead of remembered by a human.",
+ "schema": 1,
+ "host": "services.olcontrol.com",
+ "rows": [
+  {
+   "legacy": "/",
+   "target": "https://olcontrol.com/services/"
+  },
+  {
+   "legacy": "/services/",
+   "target": "https://olcontrol.com/services/"
+  },
+  {
+   "legacy": "/en/",
+   "target": "https://olcontrol.com/en/services/"
+  },
+  {
+   "legacy": "/en/services/",
+   "target": "https://olcontrol.com/en/services/"
+  },
+  {
+   "legacy": "/fr/",
+   "target": "https://olcontrol.com/services/"
+  },
+  {
+   "legacy": "/agent.html",
+   "target": "https://olcontrol.com/services/agent.html"
+  },
+  {
+   "legacy": "/estimate.html",
+   "target": "https://olcontrol.com/services/estimate.html"
+  },
+  {
+   "legacy": "/fix-pdf.html",
+   "target": "https://olcontrol.com/services/fix-pdf.html"
+  },
+  {
+   "legacy": "/intel.html",
+   "target": "https://olcontrol.com/services/intel.html"
+  },
+  {
+   "legacy": "/ops-audit.html",
+   "target": "https://olcontrol.com/services/ops-audit.html"
+  },
+  {
+   "legacy": "/pay.html",
+   "target": "https://olcontrol.com/services/pay.html"
+  },
+  {
+   "legacy": "/prix-marche.html",
+   "target": "https://olcontrol.com/services/prix-marche.html"
+  },
+  {
+   "legacy": "/tender-watch.html",
+   "target": "https://olcontrol.com/services/tender-watch.html"
+  },
+  {
+   "legacy": "/carnet.html",
+   "target": "https://olcontrol.com/services/carnet.html"
+  },
+  {
+   "legacy": "/dentaire.html",
+   "target": "https://olcontrol.com/services/dentaire.html"
+  },
+  {
+   "legacy": "/a11y-remediate.html",
+   "target": "https://olcontrol.com/services/a11y-remediate.html"
+  },
+  {
+   "legacy": "/a11y-screen.html",
+   "target": "https://olcontrol.com/services/a11y-screen.html"
+  },
+  {
+   "legacy": "/loi96-site-web.html",
+   "target": "https://olcontrol.com/services/loi96-site-web.html"
+  },
+  {
+   "legacy": "/en/agent.html",
+   "target": "https://olcontrol.com/en/services/agent.html"
+  },
+  {
+   "legacy": "/en/estimate.html",
+   "target": "https://olcontrol.com/en/services/estimate.html"
+  },
+  {
+   "legacy": "/en/fix-pdf.html",
+   "target": "https://olcontrol.com/en/services/fix-pdf.html"
+  },
+  {
+   "legacy": "/en/intel.html",
+   "target": "https://olcontrol.com/en/services/intel.html"
+  },
+  {
+   "legacy": "/en/ops-audit.html",
+   "target": "https://olcontrol.com/en/services/ops-audit.html"
+  },
+  {
+   "legacy": "/en/pay.html",
+   "target": "https://olcontrol.com/en/services/pay.html"
+  },
+  {
+   "legacy": "/en/market-prices.html",
+   "target": "https://olcontrol.com/en/services/market-prices.html"
+  },
+  {
+   "legacy": "/en/tender-watch.html",
+   "target": "https://olcontrol.com/en/services/tender-watch.html"
+  },
+  {
+   "legacy": "/en/carnet.html",
+   "target": "https://olcontrol.com/en/services/carnet.html"
+  },
+  {
+   "legacy": "/en/dental.html",
+   "target": "https://olcontrol.com/en/services/dental.html"
+  },
+  {
+   "legacy": "/en/a11y-remediate.html",
+   "target": "https://olcontrol.com/en/services/a11y-remediate.html"
+  },
+  {
+   "legacy": "/en/a11y-screen.html",
+   "target": "https://olcontrol.com/en/services/a11y-screen.html"
+  },
+  {
+   "legacy": "/en/loi96-website.html",
+   "target": "https://olcontrol.com/en/services/loi96-website.html"
+  },
+  {
+   "legacy": "/fr/estimate.html",
+   "target": "https://olcontrol.com/services/estimate.html"
+  },
+  {
+   "legacy": "/fr/ops-audit.html",
+   "target": "https://olcontrol.com/services/ops-audit.html"
+  },
+  {
+   "legacy": "/fr/pay.html",
+   "target": "https://olcontrol.com/services/pay.html"
+  },
+  {
+   "legacy": "/fr/privacy.html",
+   "target": "https://olcontrol.com/privacy.html"
+  },
+  {
+   "legacy": "/privacy.html",
+   "target": "https://olcontrol.com/privacy.html"
+  },
+  {
+   "legacy": "/en/privacy.html",
+   "target": "https://olcontrol.com/en/privacy.html"
+  },
+  {
+   "legacy": "/contact.html",
+   "target": "https://olcontrol.com/contact.html"
+  },
+  {
+   "legacy": "/nouveau-client.html",
+   "target": "https://olcontrol.com/contact.html"
+  },
+  {
+   "legacy": "/start.html",
+   "target": "https://olcontrol.com/start.html"
+  },
+  {
+   "legacy": "/lp.html",
+   "target": "https://olcontrol.com/start.html"
+  },
+  {
+   "legacy": "/status.html",
+   "target": "https://olcontrol.com/status.html"
+  },
+  {
+   "legacy": "/download.html",
+   "target": "https://olcontrol.com/download.html"
+  },
+  {
+   "legacy": "/partners/",
+   "target": "https://olcontrol.com/partners/"
+  },
+  {
+   "legacy": "/rfi-100032851/",
+   "target": "https://olcontrol.com/en/services/rfi-100032851.html",
+   "lang": "en-CA"
+  }
+ ],
+ "exclude": [
+  {
+   "legacy": "/writing/agent-heartbeat-idempotency/",
+   "why": "Live unique article with no counterpart on olcontrol.com — re-measured 2026-12-11: olcontrol.com/writing/agent-heartbeat-idempotency/ = 404, olcontrol.com/guides/agent-heartbeat-idempotency.html = 404. It keeps serving from the retired host with a canonical naming that host, which is the honest state for a page that only lives here. This entry is now on the trigger: duplicate_check names where a copy would appear, and verify-legacy-map.py fails the map the moment one answers 200.",
+   "duplicate_check": [
+    "https://olcontrol.com/writing/agent-heartbeat-idempotency/",
+    "https://olcontrol.com/guides/agent-heartbeat-idempotency.html"
+   ]
+  }
+ ],
+ "remove": [
+  "og-source.html",
+  "og-en-source.html",
+  "sitemap.xml"
+ ],
+ "remove_why": "og-source*.html are OG-image render templates (noindex, unpublished by design) that leaked into the published root; a sitemap on this host can only list another host's URLs, which is invalid, so the host carries none."
 }

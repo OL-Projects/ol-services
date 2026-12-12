@@ -5,7 +5,10 @@
   "targets_200": 45,
   "legacy_200": 45,
   "legacy_stub_ok": 45,
+  "files_checked": 16,
+  "files_ok": 16,
   "unmapped_files": 0,
+  "legacy_host": "https://services.olcontrol.com",
   "live_probed": true
  },
  "rows": [
@@ -456,6 +459,120 @@
    "target_http": 200,
    "legacy_http": 200,
    "legacy_stub": true,
+   "ok": true,
+   "problems": []
+  }
+ ],
+ "files": [
+  {
+   "path": "llms.txt",
+   "disposition": "delegate",
+   "http": 200,
+   "ok": true,
+   "problems": []
+  },
+  {
+   "path": "robots.txt",
+   "disposition": "keep",
+   "http": 200,
+   "ok": true,
+   "problems": []
+  },
+  {
+   "path": "capability.json",
+   "disposition": "duplicate",
+   "http": 200,
+   "ok": true,
+   "problems": []
+  },
+  {
+   "path": "SAMPLE-01-EN.pdf",
+   "disposition": "duplicate",
+   "http": 200,
+   "ok": true,
+   "problems": []
+  },
+  {
+   "path": "SAMPLE-01-FR.pdf",
+   "disposition": "duplicate",
+   "http": 200,
+   "ok": true,
+   "problems": []
+  },
+  {
+   "path": "sample-estimate.pdf",
+   "disposition": "duplicate",
+   "http": 200,
+   "ok": true,
+   "problems": []
+  },
+  {
+   "path": "rfi-100032851/OL-RFI-100032851-response.pdf",
+   "disposition": "unique",
+   "http": 200,
+   "ok": true,
+   "problems": []
+  },
+  {
+   "path": "375e2146ff9eee2f1fa7a4ae057773f3.txt",
+   "disposition": "keep",
+   "http": 200,
+   "ok": true,
+   "problems": []
+  },
+  {
+   "path": ".nojekyll",
+   "disposition": "internal",
+   "http": 200,
+   "ok": true,
+   "problems": []
+  },
+  {
+   "path": "CNAME",
+   "disposition": "internal",
+   "http": 200,
+   "ok": true,
+   "problems": []
+  },
+  {
+   "path": "favicon.ico",
+   "disposition": "internal",
+   "http": 200,
+   "ok": true,
+   "problems": []
+  },
+  {
+   "path": "og.png",
+   "disposition": "internal",
+   "http": 200,
+   "ok": true,
+   "problems": []
+  },
+  {
+   "path": "og-en.png",
+   "disposition": "internal",
+   "http": 200,
+   "ok": true,
+   "problems": []
+  },
+  {
+   "path": "ol-mark.svg",
+   "disposition": "internal",
+   "http": 200,
+   "ok": true,
+   "problems": []
+  },
+  {
+   "path": "ol-mark-v2.svg",
+   "disposition": "internal",
+   "http": 200,
+   "ok": true,
+   "problems": []
+  },
+  {
+   "path": "site.css",
+   "disposition": "internal",
+   "http": 200,
    "ok": true,
    "problems": []
   }

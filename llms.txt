@@ -1,6 +1,6 @@
 # This host is retired. The canonical surface is https://olcontrol.com
 
-> Every page served from this host is a redirect stub pointing at https://olcontrol.com. The AI-readable summary of
+> Every page served from this host forwards to https://olcontrol.com, except 2 original documents this host alone publishes: /writing/agent-heartbeat-idempotency/, rfi-100032851/OL-RFI-100032851-response.pdf. The AI-readable summary of
 > OL's services — offers, prices, refusals, proof links and the machine-readable capability sheet — is
 > generated on the canonical host on every build. Read that one, not this pointer.
 

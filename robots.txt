@@ -1,9 +1,11 @@
 User-agent: *
 Allow: /
 
-# Every URL on this host is a redirect stub for https://olcontrol.com.
-# No sitemap is advertised here: a sitemap may only list URLs on its own host, and this
-# host has no canonical URLs of its own. The canonical index lives at
-# https://olcontrol.com/sitemap.xml
+# This host is retired. The canonical surface is https://olcontrol.com.
+# Every page served from this host forwards to https://olcontrol.com, except 2 original documents this host alone publishes:
+#   /writing/agent-heartbeat-idempotency/
+#   rfi-100032851/OL-RFI-100032851-response.pdf
+# A sitemap may only list URLs on its own host, and every other path here is a stub, so
+# no sitemap is advertised: the canonical index lives at https://olcontrol.com/sitemap.xml
 
 # AI-readable summary: https://olcontrol.com/llms.txt
